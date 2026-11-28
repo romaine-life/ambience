@@ -49,7 +49,7 @@ title="$(
 
 sim_file="${REPO_DIR}/sim/${snake}.go"
 test_file="${REPO_DIR}/sim/${snake}_test.go"
-runtime_file="${REPO_DIR}/cmd/ambience/effect_${snake}.go"
+runtime_file="${REPO_DIR}/effects/${snake}.go"
 
 mkdir -p "$(dirname "$sim_file")" "$(dirname "$runtime_file")"
 
@@ -508,7 +508,7 @@ func Test__PASCAL__EndingHoldsTerminalState(t *testing.T) {
 GO
 
 render_template "$runtime_file" <<'GO'
-package main
+package effects
 
 import (
 	"encoding/json"
@@ -517,19 +517,18 @@ import (
 	"github.com/romaine-life/ambience/sim"
 )
 
-func init() {
-	register(effectDefinition{
-		Type:       "__SLUG__",
-		Schema:     sim.__PASCAL__Schema,
-		NewRuntime: new__PASCAL__Runtime,
-	})
+// __PASCAL__ is the __SLUG__ effect's definition.
+var __PASCAL__ = Definition{
+	Type:       "__SLUG__",
+	Schema:     sim.__PASCAL__Schema,
+	NewRuntime: new__PASCAL__Runtime,
 }
 
 type __LOWER_IDENT__Runtime struct {
 	sim *sim.__PASCAL__
 }
 
-func new__PASCAL__Runtime(w, h int, seed int64, cfg json.RawMessage) (effectRuntime, error) {
+func new__PASCAL__Runtime(w, h int, seed int64, cfg json.RawMessage) (Runtime, error) {
 	var parsed sim.__PASCAL__Config
 	if len(cfg) > 0 {
 		if err := json.Unmarshal(cfg, &parsed); err != nil {
@@ -543,17 +542,17 @@ func (r *__LOWER_IDENT__Runtime) Type() string { return "__SLUG__" }
 
 func (r *__LOWER_IDENT__Runtime) Schema() sim.EffectSchema { return sim.__PASCAL__Schema() }
 
-func (r *__LOWER_IDENT__Runtime) Snapshot() (effectEnvelope, error) {
+func (r *__LOWER_IDENT__Runtime) Snapshot() (Envelope, error) {
 	configData, err := json.Marshal(r.sim.EffectiveConfig())
 	if err != nil {
-		return effectEnvelope{}, err
+		return Envelope{}, err
 	}
 	snap := r.sim.Snapshot()
 	stateData, err := json.Marshal(snap)
 	if err != nil {
-		return effectEnvelope{}, err
+		return Envelope{}, err
 	}
-	return effectEnvelope{
+	return Envelope{
 		Tick:   snap.Tick,
 		Config: configData,
 		State:  stateData,
@@ -562,7 +561,7 @@ func (r *__LOWER_IDENT__Runtime) Snapshot() (effectEnvelope, error) {
 	}, nil
 }
 
-func (r *__LOWER_IDENT__Runtime) Restore(s effectEnvelope) error {
+func (r *__LOWER_IDENT__Runtime) Restore(s Envelope) error {
 	if len(s.Config) > 0 {
 		if err := r.ApplyConfig(s.Config); err != nil {
 			return err
@@ -582,16 +581,16 @@ func (r *__LOWER_IDENT__Runtime) Restore(s effectEnvelope) error {
 	return nil
 }
 
-func (r *__LOWER_IDENT__Runtime) Persisted() (persistedEffectState, error) {
+func (r *__LOWER_IDENT__Runtime) Persisted() (PersistedState, error) {
 	configData, err := json.Marshal(r.sim.EffectiveConfig())
 	if err != nil {
-		return persistedEffectState{}, err
+		return PersistedState{}, err
 	}
 	stateData, err := json.Marshal(r.sim.SnapshotPersistedState())
 	if err != nil {
-		return persistedEffectState{}, err
+		return PersistedState{}, err
 	}
-	return persistedEffectState{
+	return PersistedState{
 		Config: configData,
 		State:  stateData,
 		GridW:  r.sim.W,
@@ -599,7 +598,7 @@ func (r *__LOWER_IDENT__Runtime) Persisted() (persistedEffectState, error) {
 	}, nil
 }
 
-func (r *__LOWER_IDENT__Runtime) RestorePersisted(s persistedEffectState) error {
+func (r *__LOWER_IDENT__Runtime) RestorePersisted(s PersistedState) error {
 	if len(s.Config) > 0 {
 		if err := r.ApplyConfig(s.Config); err != nil {
 			return err
@@ -641,6 +640,8 @@ func (r *__LOWER_IDENT__Runtime) ApplyConfig(data json.RawMessage) error {
 }
 
 func (r *__LOWER_IDENT__Runtime) AddEntropy(delta int64) { r.sim.PerturbRNG(delta) }
+
+func (r *__LOWER_IDENT__Runtime) Resize(width, height int) { r.sim.Resize(width, height) }
 GO
 
 gofmt -w "$sim_file" "$test_file" "$runtime_file"
@@ -650,5 +651,4 @@ printf '  %s\n' "${sim_file#${REPO_DIR}/}"
 printf '  %s\n' "${test_file#${REPO_DIR}/}"
 printf '  %s\n' "${runtime_file#${REPO_DIR}/}"
 printf '\nrequired next edit:\n'
-printf '  cmd/ambience-wasm/effects_all.go: add "%s" to supportedEffects and add:\n' "$slug"
-printf '  case "%s": return makeTypedRuntime(kind, w, h, seed, cfg, sim.New%s)\n' "$slug" "$pascal"
+printf '  effects/effects.go: add %s to All(), in order by effect name\n' "$pascal"

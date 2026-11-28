@@ -7,30 +7,18 @@ import (
 	"fmt"
 	"syscall/js"
 
+	"github.com/romaine-life/ambience/effects"
 	"github.com/romaine-life/ambience/sim"
 )
 
 type runtime struct {
-	kind    string
-	effect  wasmEffect
-	set     func(json.RawMessage) error
-	restore func(effectEnvelope) error
+	kind   string
+	effect effects.Runtime
 	// w and h are the bounds of the last frame() grid, so width() and height()
 	// don't render a whole frame just to measure it. sized is false until a
 	// frame has been rendered since the last restore.
 	w, h  int
 	sized bool
-}
-
-type wasmEffect interface {
-	Step()
-	CurrentTick() int
-	TriggerEvent(string) bool
-	GridCopy() [][]sim.Pixel
-}
-
-type resizable interface {
-	Resize(int, int)
 }
 
 type effectEnvelope struct {
@@ -45,6 +33,7 @@ type effectEnvelope struct {
 var (
 	nextID   = 1
 	runtimes = map[int]*runtime{}
+	registry = effects.Registry(definitions())
 )
 
 func main() {
@@ -63,6 +52,27 @@ func main() {
 		"overlayFrame":     js.FuncOf(overlayFrame),
 	})
 	select {}
+}
+
+func supportedEffects(js.Value, []js.Value) any {
+	defs := definitions()
+	names := make([]any, 0, len(defs))
+	for _, def := range defs {
+		names = append(names, def.Type)
+	}
+	return js.ValueOf(names)
+}
+
+func makeRuntime(kind string, w, h int, seed int64, cfg json.RawMessage) (*runtime, error) {
+	def, ok := registry[kind]
+	if !ok {
+		return nil, fmt.Errorf("unsupported effect %q", kind)
+	}
+	effect, err := def.NewRuntime(w, h, seed, cfg)
+	if err != nil {
+		return nil, err
+	}
+	return &runtime{kind: kind, effect: effect}, nil
 }
 
 func newRuntime(_ js.Value, args []js.Value) any {
@@ -93,55 +103,21 @@ func newRuntime(_ js.Value, args []js.Value) any {
 	return id
 }
 
-type typedEffect[C any, S any] interface {
-	wasmEffect
-	resizable
-	SetConfig(C)
-	RestoreSnapshot(S)
-}
-
-func makeTypedRuntime[C any, S any, T typedEffect[C, S]](kind string, w, h int, seed int64, cfgRaw json.RawMessage, ctor func(int, int, int64, C) T) (*runtime, error) {
-	var cfg C
-	if len(cfgRaw) > 0 {
-		if err := json.Unmarshal(cfgRaw, &cfg); err != nil {
-			return nil, fmt.Errorf("decode %s config: %w", kind, err)
+// restore applies a snapshot envelope: its config, then its grid size, then
+// its state, in that order whatever the effect.
+func (rt *runtime) restore(env effectEnvelope) error {
+	if len(env.Config) > 0 {
+		if err := rt.effect.ApplyConfig(env.Config); err != nil {
+			return err
 		}
 	}
-	effect := ctor(w, h, seed, cfg)
-	rt := &runtime{
-		kind:   kind,
-		effect: effect,
+	if env.GridW > 0 && env.GridH > 0 {
+		rt.effect.Resize(env.GridW, env.GridH)
 	}
-	rt.set = func(raw json.RawMessage) error {
-		var cfg C
-		if len(raw) > 0 {
-			if err := json.Unmarshal(raw, &cfg); err != nil {
-				return fmt.Errorf("decode %s config: %w", kind, err)
-			}
-		}
-		effect.SetConfig(cfg)
+	if len(env.State) == 0 {
 		return nil
 	}
-	rt.restore = func(env effectEnvelope) error {
-		if len(env.Config) > 0 {
-			if err := rt.set(env.Config); err != nil {
-				return err
-			}
-		}
-		if env.GridW > 0 && env.GridH > 0 {
-			effect.Resize(env.GridW, env.GridH)
-		}
-		if len(env.State) == 0 {
-			return nil
-		}
-		var snap S
-		if err := json.Unmarshal(env.State, &snap); err != nil {
-			return fmt.Errorf("decode %s snapshot: %w", kind, err)
-		}
-		effect.RestoreSnapshot(snap)
-		return nil
-	}
-	return rt, nil
+	return rt.effect.Restore(effects.Envelope{State: env.State, GridW: env.GridW, GridH: env.GridH})
 }
 
 func destroy(_ js.Value, args []js.Value) any {
@@ -159,7 +135,7 @@ func setConfig(_ js.Value, args []js.Value) any {
 	if len(args) < 2 || args[1].Type() != js.TypeString {
 		return fail("setConfig requires config JSON")
 	}
-	if err := rt.set(json.RawMessage(args[1].String())); err != nil {
+	if err := rt.effect.ApplyConfig(json.RawMessage(args[1].String())); err != nil {
 		return fail(err.Error())
 	}
 	return true
@@ -189,7 +165,7 @@ func triggerEvent(_ js.Value, args []js.Value) any {
 	if rt == nil || len(args) < 2 {
 		return false
 	}
-	return rt.effect.TriggerEvent(args[1].String())
+	return rt.effect.Trigger(args[1].String())
 }
 
 func step(_ js.Value, args []js.Value) any {
@@ -235,7 +211,7 @@ func height(_ js.Value, args []js.Value) any {
 
 func (rt *runtime) measure() {
 	if !rt.sized {
-		rt.h, rt.w = gridBounds(rt.effect.GridCopy())
+		rt.h, rt.w = gridBounds(rt.effect.Frame())
 		rt.sized = true
 	}
 }
@@ -245,7 +221,7 @@ func frame(_ js.Value, args []js.Value) any {
 	if rt == nil {
 		return js.Global().Get("Uint8ClampedArray").New(0)
 	}
-	grid := rt.effect.GridCopy()
+	grid := rt.effect.Frame()
 	rt.h, rt.w = gridBounds(grid)
 	rt.sized = true
 	buf := flattenGrid(grid)
@@ -254,23 +230,16 @@ func frame(_ js.Value, args []js.Value) any {
 	return out
 }
 
-// overlayEffect is the optional capability of exposing a near/overlay frame
-// (only rain implements it today). Effects without it return an empty frame, so
-// a consumer asking for the overlay layer of a non-overlay effect draws nothing.
-type overlayEffect interface {
-	OverlayGridCopy() [][]sim.Pixel
-}
-
 func overlayFrame(_ js.Value, args []js.Value) any {
 	rt := lookup(args)
 	if rt == nil {
 		return js.Global().Get("Uint8ClampedArray").New(0)
 	}
-	oe, ok := rt.effect.(overlayEffect)
+	oe, ok := rt.effect.(effects.Overlayer)
 	if !ok {
 		return js.Global().Get("Uint8ClampedArray").New(0)
 	}
-	buf := flattenGrid(oe.OverlayGridCopy())
+	buf := flattenGrid(oe.OverlayFrame())
 	out := js.Global().Get("Uint8ClampedArray").New(len(buf))
 	js.CopyBytesToJS(out, buf)
 	return out

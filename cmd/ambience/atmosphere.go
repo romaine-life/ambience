@@ -508,17 +508,12 @@ func (a *atmosphere) broadcastMetric(tick int) {
 	a.broadcast(Command{Kind: "metric", Tick: tick, Data: data})
 }
 
-type sceneTransitioner interface {
-	SceneTransitionTicks(durationTicks int) int
-	InterpolateConfig(from, to json.RawMessage, progress float64) (json.RawMessage, error)
-}
-
 func sceneTransitionTicks(effect effectRuntime, durationTicks int, policy scenePolicy) int {
-	t, ok := effect.(sceneTransitioner)
-	if !ok {
+	t := effectScenes[effect.Type()].Transition
+	if t == nil {
 		return 0
 	}
-	dur := t.SceneTransitionTicks(durationTicks)
+	dur := t.Ticks(durationTicks)
 	policy = policy.normalized()
 	if policy.TransitionTicks > 0 && dur > policy.TransitionTicks {
 		dur = policy.TransitionTicks
@@ -530,11 +525,11 @@ func sceneTransitionTicks(effect effectRuntime, durationTicks int, policy sceneP
 }
 
 func interpolateSceneConfig(effect effectRuntime, from, to json.RawMessage, progress float64) (json.RawMessage, error) {
-	t, ok := effect.(sceneTransitioner)
-	if !ok {
+	t := effectScenes[effect.Type()].Transition
+	if t == nil {
 		return cloneRaw(to), nil
 	}
-	return t.InterpolateConfig(from, to, progress)
+	return t.Interpolate(from, to, progress)
 }
 
 // lerpConfig linearly interpolates every continuous field of sim.Config,

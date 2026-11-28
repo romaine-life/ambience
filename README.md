@@ -61,9 +61,12 @@ For terminal consumers, `github.com/romaine-life/ambience/terminal` is a Go
 package that subscribes + renders rain via sixel. It applies snapshots
 immediately, queues future config/trigger commands behind the delayed
 authority playback tick, and exposes `Client.DebugState()` telemetry for
-rain-only sync debugging. It does not yet instantiate every live effect;
-that needs a separate terminal runtime/registry design. See
+rain-only sync debugging. It does not yet instantiate every live effect. See
 [`docs/terminal-integration-status.md`](docs/terminal-integration-status.md).
+
+`cmd/ambience-paint` runs any effect locally, with no server, and writes its
+frames to stdout for at-terminal's tab backgrounds; its protocol is
+[`docs/ambience-paint.md`](docs/ambience-paint.md).
 
 ## Architecture
 

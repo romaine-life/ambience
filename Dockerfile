@@ -12,6 +12,7 @@ RUN go mod download
 COPY scripts/build-web-wasm.sh ./scripts/build-web-wasm.sh
 COPY rngutil ./rngutil
 COPY sim ./sim
+COPY effects ./effects
 COPY cmd/ambience ./cmd/ambience
 COPY cmd/ambience-wasm ./cmd/ambience-wasm
 RUN --mount=type=cache,id=ambience-go-build,target=/root/.cache/go-build \

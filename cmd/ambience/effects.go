@@ -5,62 +5,49 @@ import (
 	"fmt"
 	"net/url"
 
+	"github.com/romaine-life/ambience/effects"
 	"github.com/romaine-life/ambience/rngutil"
 	"github.com/romaine-life/ambience/sim"
 )
 
-// effectEnvelope is the generic server/client wire shape for one effect's
-// own state. The outer snapshot envelope adds scene metadata, entropy, seed,
-// and the effect type.
-type effectEnvelope struct {
-	Tick   int             `json:"tick"`
-	Config json.RawMessage `json:"config"`
-	State  json.RawMessage `json:"state"`
-	GridW  int             `json:"gridW"`
-	GridH  int             `json:"gridH"`
-}
+// The effect registry and runtime contract live in package effects, shared
+// with the WASM build and the painter; these names keep the server's code in
+// its own words.
+type (
+	effectEnvelope       = effects.Envelope
+	persistedEffectState = effects.PersistedState
+	effectRuntime        = effects.Runtime
+	effectDefinition     = effects.Definition
+)
 
-type persistedEffectState struct {
-	Config json.RawMessage `json:"config"`
-	State  json.RawMessage `json:"state"`
-	GridW  int             `json:"gridW"`
-	GridH  int             `json:"gridH"`
-}
+// effectRegistry is every effect, from effects.All.
+var effectRegistry = effects.Registry(effects.All())
 
-// effectRuntime is the server-side contract a concrete effect implements so
-// the HTTP layer can work in terms of "an effect" rather than Rain fields.
-type effectRuntime interface {
-	Type() string
-	Schema() sim.EffectSchema
-	Snapshot() (effectEnvelope, error)
-	Restore(effectEnvelope) error
-	Persisted() (persistedEffectState, error)
-	RestorePersisted(persistedEffectState) error
-	Trigger(name string) bool
-	Frame() [][]sim.Pixel
-
-	Step()
-	CurrentTick() int
-	DrainLog() []sim.LogEntry
-	ApplyConfig(json.RawMessage) error
-	AddEntropy(int64)
-}
-
-type effectDefinition struct {
-	Type         string
-	Schema       func() sim.EffectSchema
-	NewRuntime   func(w, h int, seed int64, cfg json.RawMessage) (effectRuntime, error)
+// sceneHooks is what the authority adds to an effect: how it generates scenes
+// and how it drifts from one scene's config to the next. An effect with no
+// hooks gets schema-randomized scenes and a hard cut.
+type sceneHooks struct {
 	NewScene     func(rng *rngutil.RNG, startedAt int, durationTicks int) Scene
 	NewNearScene func(rng *rngutil.RNG, startedAt int, durationTicks int, previousConfig json.RawMessage, variation float64) Scene
+	Transition   *sceneTransition
+}
 
-	// FreshJoin declares this effect's visible state has no coupling to a past
-	// the client missed — it's a steady-state any starting point converges to
-	// (rain), not a persistent structure that's "already there" (a tree that
-	// fell). Fresh effects start from their intro and render at the live edge on
-	// join, so they look like they just began instead of jolting on mid-state.
-	// Default false: restore the snapshot as-is, the safe behavior for effects
-	// whose current frame IS their history. See effectJoinMode.
-	FreshJoin bool
+// sceneTransition drifts a scene change over Ticks(duration) ticks,
+// interpolating config with Interpolate.
+type sceneTransition struct {
+	Ticks       func(durationTicks int) int
+	Interpolate func(from, to json.RawMessage, progress float64) (json.RawMessage, error)
+}
+
+// effectScenes is populated at package init time by each scene_*.go file's
+// init() calling registerScenes().
+var effectScenes = map[string]sceneHooks{}
+
+func registerScenes(effectType string, hooks sceneHooks) {
+	if _, dup := effectScenes[effectType]; dup {
+		panic(fmt.Sprintf("scenes for %q registered twice", effectType))
+	}
+	effectScenes[effectType] = hooks
 }
 
 // effectJoinMode reports how a freshly-connected client should treat this
@@ -71,19 +58,6 @@ func effectJoinMode(effectType string) string {
 		return "fresh"
 	}
 	return "restore"
-}
-
-// effectRegistry is populated at package init time by each effect_*.go file's
-// init() calling register(). Splitting registration across per-effect files
-// removes the central insertion point that used to make every new-effect PR
-// merge-conflict against another in flight.
-var effectRegistry = map[string]effectDefinition{}
-
-func register(def effectDefinition) {
-	if _, dup := effectRegistry[def.Type]; dup {
-		panic(fmt.Sprintf("effect %q registered twice", def.Type))
-	}
-	effectRegistry[def.Type] = def
 }
 
 func lookupEffectDefinition(effectType string) (effectDefinition, bool) {

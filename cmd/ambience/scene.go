@@ -97,8 +97,8 @@ func (s Scene) Remaining(currentTick int) int {
 }
 
 func generateEffectScene(effectType string, rng *rngutil.RNG, startedAt int, durationTicks int) Scene {
-	if def, ok := lookupEffectDefinition(effectType); ok && def.NewScene != nil {
-		return def.NewScene(rng, startedAt, durationTicks)
+	if hooks, ok := effectScenes[effectType]; ok && hooks.NewScene != nil {
+		return hooks.NewScene(rng, startedAt, durationTicks)
 	}
 	return generateSchemaScene(effectType, rng, startedAt, durationTicks)
 }
@@ -109,8 +109,8 @@ func generateInitialScene(effectType string, rng *rngutil.RNG, startedAt int, po
 
 func generateNextScene(effectType string, rng *rngutil.RNG, startedAt int, policy scenePolicy, previousConfig json.RawMessage) Scene {
 	durationTicks := policy.durationTicks(rng)
-	if def, ok := lookupEffectDefinition(effectType); ok && def.NewNearScene != nil && len(previousConfig) > 0 {
-		return def.NewNearScene(rng, startedAt, durationTicks, previousConfig, policy.normalized().Variation)
+	if hooks, ok := effectScenes[effectType]; ok && hooks.NewNearScene != nil && len(previousConfig) > 0 {
+		return hooks.NewNearScene(rng, startedAt, durationTicks, previousConfig, policy.normalized().Variation)
 	}
 	return generateEffectScene(effectType, rng, startedAt, durationTicks)
 }

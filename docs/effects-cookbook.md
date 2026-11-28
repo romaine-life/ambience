@@ -29,18 +29,20 @@ evidence; replace them with the issue-owned behavior before publishing.
 - `sim/<effect>_test.go` — schema test plus a couple of behavior
   tests (event flow, snapshot round-trip). Compare to
   `sim/burning_trees_test.go`.
-- `cmd/ambience/effect_<effect>.go` — small runtime adapter that
-  registers the effect via `register(effectDefinition{...})` in an
-  `init()`. Compare to `cmd/ambience/effect_burning_trees.go`.
+- `effects/<effect>.go` — small runtime adapter declaring the effect's
+  `Definition` (`var <Effect> = Definition{...}`). Compare to
+  `effects/burning_trees.go`. Scene generation, when the effect has its own,
+  is the authority's: `cmd/ambience/scene_<effect>.go` registers it with
+  `registerScenes`; without one the server rolls schema-randomized scenes.
 
 ### Touchpoint edits
 
 Every new effect must edit each of these:
 
-- `cmd/ambience-wasm/effects_all.go` — add the effect to the supported-effects
-  slice and constructor switch so `AmbienceSim.effects` registers it in
-  browser clients. The scaffold prints the exact constructor case to add,
-  but does not edit this shared registry for you. Leave
+- `effects/effects.go` — add the definition to `All()`, in order by effect
+  name. That one list is the server's registry, the browser WASM bundle's
+  supported effects (`AmbienceSim.effects`) and `ambience-paint list`; the
+  scaffold prints the line to add but does not edit the list for you. Leave
   `cmd/ambience-wasm/effects_rainonly.go` alone: it is the rain-only
   client bundle that single-effect consumers vendor.
 - `cmd/ambience/web/sim.js` — add browser presets only when the effect

@@ -94,6 +94,15 @@ sim/             Pure Go simulation logic, one file per effect.
                  No I/O; consumed by cmd/ambience (server-side) and by
                  terminal/ (client-side sixel renderer).
 
+effects/         The effect registry: each effect's Definition and runtime
+                 adapter, listed once in effects.All(). The server, the
+                 WASM bundle and ambience-paint all build effects from it.
+                 Scene generation stays in cmd/ambience (scene_*.go).
+
+cmd/ambience-paint/  Local painter for at-terminal tab backgrounds (ATT-43):
+                 runs effects with no server, frames on stdout. Protocol in
+                 docs/ambience-paint.md.
+
 terminal/        Go package — SSE subscriber + local sim replica + sixel
                  renderer. Consumed by fzt-automate via its
                  PostFrameHook. See `docs/terminal-integration-status.md`
@@ -206,8 +215,9 @@ Production ignores the var (falls back to 1–4 h random).
 `wasm_runtime.js` loads `ambience.wasm` and registers Go-backed
 constructors in `AmbienceSim.effects` for every supported effect. The shared
 `client.js` reads `snapshotData.Type` and looks up the constructor there.
-Adding a new active effect means adding the Go `sim` runtime and exposing it
-through `cmd/ambience-wasm`; no per-consumer wiring should be needed.
+Adding a new active effect means adding the Go `sim` runtime and its
+`effects/<effect>.go` definition, listed in `effects.All()`; the WASM bundle
+reads that list, so no per-consumer wiring should be needed.
 
 ## Guiding principle
 

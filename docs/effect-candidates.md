@@ -26,16 +26,16 @@ The bar for a standalone effect:
 
 The 5-slot template *is* the schema's `KnobSlot` taxonomy (`sim/schema.go`): each
 effect declares typed `Knob`s tagged spawn / lever / event / event-mod / end,
-implements the `effectRuntime` interface, self-registers via `init()` →
-`register()` in `cmd/ambience/effect_<name>.go` (decentralized — no central list
-to merge-conflict on), exposes its WASM constructor through `cmd/ambience-wasm`,
+implements the `effects.Runtime` interface in `effects/<name>.go`, is listed
+once in `effects.All()` (the server, the WASM bundle and `ambience-paint` read
+that one list),
 and — if it has `intro`/`ending` triggers — surfaces a derived `lifecycle` field
 per `sim/lifecycle.go`. Browser effects render through the Go/WASM runtime into a
 pixel grid; there is no `cmd/ambience/web/effects/*`.
 
 ## Built — live on `main`
 
-33 effects are registered (`sim/<name>.go` + `cmd/ambience/effect_<name>.go`):
+33 effects are registered (`sim/<name>.go` + `effects/<name>.go`):
 
 aurora · autumn leaves · beach · birds on a wire · bog · burning trees ·
 campfire · cave crystals · cottage chimney · distant storm · dust · fireflies ·

@@ -213,7 +213,9 @@ func TestRestoreScrubsLeftoverRainGust(t *testing.T) {
 	gustOf("live cfg", a.cfg)
 	gustOf("current scene", a.current.Config)
 	gustOf("next scene", a.next.Config)
-	if got := a.effect.(*rainRuntime).sim.EffectiveConfig().GustChance; got != 0 {
-		t.Fatalf("restored sim gust_p = %v, want 0", got)
+	restored, err := a.effect.Snapshot()
+	if err != nil {
+		t.Fatalf("snapshot restored sim: %v", err)
 	}
+	gustOf("restored sim", restored.Config)
 }

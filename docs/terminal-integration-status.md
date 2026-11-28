@@ -37,9 +37,11 @@ so drops fall behind text and the terminal wallpaper shows through.
   `window.AmbienceClient.getDebugState()`: authority/playback/sim ticks,
   drift, delay, queue depth, queued tick horizon, buffered-ahead ticks,
   readiness, and authority-sample state.
-- The scope is still deliberately rain-only. All-effect terminal support
-  needs a separate runtime/registry design so terminal can instantiate the
-  same effect set as server/browser clients.
+- The scope is still deliberately rain-only. The registry is importable now
+  (package `effects`, ATT-43), so all-effect terminal support can
+  instantiate the same effect set as server/browser clients;
+  `cmd/ambience-paint` (docs/ambience-paint.md) already runs every effect
+  locally for at-terminal.
 
 **Not working / open:**
 - See issues #11–#15 — in brief:
