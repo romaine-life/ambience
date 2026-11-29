@@ -3,6 +3,7 @@
 // It talks to no server: each effect is a local sim, not the shared world.
 //
 //	ambience-paint list          print every effect's name, one per line
+//	ambience-paint version       print the release this build is
 //	ambience-paint [-fps 12]     paint, driven by commands on stdin
 //
 // The protocol is in docs/ambience-paint.md. In short: stdin takes one
@@ -35,6 +36,14 @@ func main() {
 	if err := fs.Parse(os.Args[1:]); err != nil {
 		os.Exit(2)
 	}
+	if fs.Arg(0) == "version" {
+		if version == "" {
+			fmt.Println("unreleased")
+		} else {
+			fmt.Println(version)
+		}
+		return
+	}
 	if fs.Arg(0) == "list" {
 		for _, name := range effects.Names() {
 			fmt.Println(name)
@@ -42,7 +51,7 @@ func main() {
 		return
 	}
 	if fs.NArg() > 0 || *fps < 1 || *fps > tickRate {
-		fmt.Fprintf(os.Stderr, "usage: ambience-paint list | ambience-paint [-fps 1..%d] [-seed N]\n", tickRate)
+		fmt.Fprintf(os.Stderr, "usage: ambience-paint list | ambience-paint version | ambience-paint [-fps 1..%d] [-seed N]\n", tickRate)
 		os.Exit(2)
 	}
 	out := bufio.NewWriterSize(os.Stdout, 1<<20)

@@ -9,6 +9,7 @@ child process, with no shell.
 ## Commands
 
 `ambience-paint list` prints every effect's name, one per line, and exits.
+`ambience-paint version` prints the release the build is (`unreleased` for a build of a checkout), and exits.
 
 `ambience-paint [-fps 12] [-seed N]` paints, driven by line commands on stdin:
 
