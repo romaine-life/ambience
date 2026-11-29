@@ -18,10 +18,6 @@ spec:
       kind: {{ .Values.gateway.parentGateway.kind }}
       name: {{ .Values.gateway.parentGateway.name }}
       namespace: {{ .Values.gateway.parentGateway.namespace }}
-    - group: gateway.networking.x-k8s.io
-      kind: XListenerSet
-      name: {{ include "ambience.routeListenerSetName" . }}
-      namespace: {{ include "ambience.routeListenerSetNamespace" . }}
     - group: gateway.networking.k8s.io
       kind: ListenerSet
       name: {{ include "ambience.routeListenerSetName" . }}

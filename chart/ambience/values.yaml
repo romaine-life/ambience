@@ -23,7 +23,7 @@ gateway:
 # Shared wildcard infrastructure. Provisioned once by the continuously synced
 # app release. The cert covers the dev base host AND any subdomain via DNS-01
 # (HTTP-01 cannot issue wildcards). Per-issue and per-PR ephemeral
-# environments attach HTTPRoutes to the resulting XListenerSet so they don't
+# environments attach HTTPRoutes to the resulting ListenerSet so they don't
 # each provision their own cert and listener.
 wildcardCertificate:
   enabled: false
@@ -167,7 +167,7 @@ route:
     enabled: true
   requestTimeout: 0s
   backendRequestTimeout: 0s
-  # Override which XListenerSet the HTTPRoute attaches to. Defaults
+  # Override which ListenerSet the HTTPRoute attaches to. Defaults
   # to the per-app set in this release's namespace. For ephemeral
   # envs, point at the wildcard listener in ambience-dev.
   attachListenerSet:
