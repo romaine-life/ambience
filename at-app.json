@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "apps": {
+    "ambience": {
+      "assets": {
+        "ambience-paint.exe": "ambience-paint.exe"
+      },
+      "entry": "ambience-paint.exe"
+    }
+  }
+}
