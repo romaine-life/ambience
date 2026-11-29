@@ -1,7 +1,7 @@
 nameOverride: ambience
 
 image:
-  reference: romainecr.azurecr.io/ambience:v0.1.39@sha256:58af8cab54299279ff424060eb6e23e8a43098bc74c62bd4ad387bb4f8234737
+  reference: romainecr.azurecr.io/ambience:v0.1.40@sha256:4ba14d96399aac681728a36a7d5183e376d09e7549d6926c721e3e8d6b380994
   pullPolicy: Always
 
 domain:
