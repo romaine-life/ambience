@@ -22,6 +22,10 @@ spec:
       kind: XListenerSet
       name: {{ include "ambience.routeListenerSetName" . }}
       namespace: {{ include "ambience.routeListenerSetNamespace" . }}
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: {{ include "ambience.routeListenerSetName" . }}
+      namespace: {{ include "ambience.routeListenerSetNamespace" . }}
   rules:
     - matches:
         - path:
