@@ -70,7 +70,7 @@ frames to stdout for at-terminal's tab backgrounds; its protocol is
 
 ## Architecture
 
-```
+```text
 cmd/ambience/    HTTP server + atmosphere goroutine. Decides event
                  timing (downpour/calm/gust/splash) and broadcasts
                  state commands. Does NOT stream pixel frames.

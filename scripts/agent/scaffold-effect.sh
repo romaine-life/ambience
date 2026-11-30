@@ -647,8 +647,8 @@ GO
 gofmt -w "$sim_file" "$test_file" "$runtime_file"
 
 printf 'scaffolded %s:\n' "$slug"
-printf '  %s\n' "${sim_file#${REPO_DIR}/}"
-printf '  %s\n' "${test_file#${REPO_DIR}/}"
-printf '  %s\n' "${runtime_file#${REPO_DIR}/}"
+printf '  %s\n' "${sim_file#"${REPO_DIR}"C:/Program Files/Git/}"
+printf '  %s\n' "${test_file#"${REPO_DIR}"C:/Program Files/Git/}"
+printf '  %s\n' "${runtime_file#"${REPO_DIR}"C:/Program Files/Git/}"
 printf '\nrequired next edit:\n'
 printf '  effects/effects.go: add %s to All(), in order by effect name\n' "$pascal"

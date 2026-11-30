@@ -38,7 +38,7 @@ workflows publish the fingerprint-tagged images used by deploys.
 
 ## Architecture
 
-```
+```text
 cmd/ambience (Go)     HTTP server. Runs the shared atmosphere goroutine
   │                   at 60 Hz — decides when discrete events fire
   │                   (downpour/calm/gust/splash) and broadcasts state

@@ -23,11 +23,12 @@ writes *and* sixel blocks — into an asciinema-compatible `.cast` file.
 
 ## Usage
 
-```
+```powershell
 python capture.py "C:\path\to\app.exe" --duration 5 --out run.cast
 ```
 
 Options:
+
 - `--duration <seconds>` — how long to record (default 5)
 - `--cols <N>` / `--rows <N>` — PTY size (default 120x30)
 - `--out <path>` — output cast path (default capture.cast)

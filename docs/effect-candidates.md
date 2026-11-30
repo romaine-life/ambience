@@ -52,8 +52,8 @@ scene-element effects rather than classic atmospheres; registered all the same.)
 contract (concept, goals, recommended v1, 5-slot/knob mapping, events, lifecycle).
 None dispatched yet.
 
-**Cozy / domestic** — sleeping cat #183 *(or a campfire-#20 layer)* · tea kettle
-#186 · wind chimes #187 · rooftop laundry #197
+**Cozy / domestic** — sleeping cat #183 *(or a campfire-#20 layer)* ·
+tea kettle #186 · wind chimes #187 · rooftop laundry #197
 **Fauna / fish** — owl #179 *(prey/swoop hunt loop)* · deer grazing #193 · bats at
 dusk #192 · aquarium / fish tank #188 · jellyfish #189
 **Sky / cosmic** — drifting fog #185 · moonrise #202 · constellations #204 ·

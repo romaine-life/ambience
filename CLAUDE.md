@@ -20,7 +20,7 @@ the pixel grab is broken.** Do NOT retry it, and do not tell the user screenshot
 are impossible. Use `scripts/shot.mjs` (headless Chrome over the DevTools
 Protocol — dependency-free on the installed Node), then Read the PNG:
 
-```
+```bash
 # 1. server running locally (preview-managed or: AMBIENCE_ADDR=127.0.0.1:8080 go run ./cmd/ambience)
 # 2. capture a deep-linked route, then Read the PNG it writes
 node scripts/shot.mjs "http://127.0.0.1:8080/dev?effect=rain&render=vector" tmp-shots/vec.png 1280x720 5000
@@ -64,7 +64,7 @@ triggers).
 
 ## Architecture
 
-```
+```text
 cmd/ambience (Go)     HTTP server. Runs the shared atmosphere goroutine
   │                   at 60 Hz — decides when discrete events fire
   │                   (downpour/calm/gust/splash) and broadcasts state

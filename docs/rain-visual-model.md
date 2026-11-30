@@ -37,7 +37,7 @@ reads sluggish — there are no fast streaks at all.)
 Apparent (on-screen) velocity = terminal velocity / distance. The projection to
 the grid is physical:
 
-```
+```text
 effSpeed (rows/tick) = v(dMm) · distFall · (Speed/refSpeedKnob) · H / (worldHeightM · clientFPS)
 ```
 
@@ -56,11 +56,11 @@ matching real rain (a 4.5mm drop at ~8.9 m/s crosses 4.5m in ~0.5s).
 Everything else derives from the same size+distance so a slow drop is *visibly*
 a distant/small one, never arbitrarily slow:
 
-| cue        | driver                                   | physical basis                          |
-|------------|------------------------------------------|-----------------------------------------|
-| streak len | ∝ apparent velocity (`v/v_ref · distFall`) | motion blur over the exposure         |
-| brightness | bigger + nearer = brighter               | drop cross-section + atmospheric haze   |
-| width      | `drop_width` cells at the biggest/nearest, tapering to 1 | apparent diameter ∝ size/distance |
+| cue        | driver                                                   | physical basis                        |
+|------------|----------------------------------------------------------|---------------------------------------|
+| streak len | ∝ apparent velocity (`v/v_ref · distFall`)               | motion blur over the exposure         |
+| brightness | bigger + nearer = brighter                               | drop cross-section + atmospheric haze |
+| width      | `drop_width` cells at the biggest/nearest, tapering to 1 | apparent diameter ∝ size/distance     |
 
 `drop_width` defaults to 1, so the default look is thin one-cell rain whose
 speed, streak and brightness still track size/distance. Raising it fattens the

@@ -11,6 +11,7 @@ so drops fall behind text and the terminal wallpaper shows through.
 ## Current state
 
 **Working:**
+
 - `ambience/terminal` Client — subscribes to server SSE, runs local sim,
   emits sixel via `Client.Render(w, col, row)`
 - Byte-level capture on Windows via `tools/conpty-capture/` — pywinpty
@@ -27,6 +28,7 @@ so drops fall behind text and the terminal wallpaper shows through.
   output ~6× and eliminated the 5 Hz flicker it was causing
 
 **Synchronization scope:**
+
 - Terminal now participates in authority-clock synchronization for
   rain-only mode. It applies snapshots immediately, consumes `clock`
   samples, queues future `config`/`trigger` commands by authority tick,
@@ -44,6 +46,7 @@ so drops fall behind text and the terminal wallpaper shows through.
   locally for at-terminal.
 
 **Not working / open:**
+
 - See issues #11–#15 — in brief:
   - #11 — WT renders sixel raster opaquely after some seconds
     (probably a symptom of #12)
@@ -71,6 +74,7 @@ one-liner.
 ## Pivoting to web
 
 Browser dev has:
+
 - DOM/canvas for clean layering
 - `mcp__Claude_Preview__*` tools for autonomous screenshot + inspect
 - No sixel / ConPTY / CONOUT$ / alt-screen interaction to fight
