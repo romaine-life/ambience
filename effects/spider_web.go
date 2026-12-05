@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/romaine-life/ambience/sim"
+	"forgejo.romaine.life/ordos/ambience/sim"
 )
 
 // SpiderWeb is the spider-web effect's definition.

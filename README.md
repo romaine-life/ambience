@@ -1,5 +1,9 @@
 # ambience
 
+> A library of [ordos](https://forgejo.romaine.life/ordos/ordos): ordos is its first consumer,
+> and what ordos needs decides a change here. Repositories outside ordos use it too, from
+> `forgejo.romaine.life/ordos/ambience`; what they need comes second.
+
 Shared-world ambient pixel-art effects. A 60 Hz server decides which
 effect is active, which scene/config is current, and when discrete
 events fire, then broadcasts those commands via SSE. Browser consumers
@@ -57,7 +61,7 @@ Configure via
 `data-ambience-*` attributes on the canvas (server URL, grid dims,
 transparent-vs-opaque render, entropy on/off).
 
-For terminal consumers, `github.com/romaine-life/ambience/terminal` is a Go
+For terminal consumers, `forgejo.romaine.life/ordos/ambience/terminal` is a Go
 package that subscribes + renders rain via sixel. It applies snapshots
 immediately, queues future config/trigger commands behind the delayed
 authority playback tick, and exposes `Client.DebugState()` telemetry for

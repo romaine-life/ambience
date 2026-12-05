@@ -1,4 +1,4 @@
-package main
+package ambiencepaint
 
 import (
 	"bufio"
@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/romaine-life/ambience/effects"
-	"github.com/romaine-life/ambience/sim"
+	"forgejo.romaine.life/ordos/ambience/effects"
+	"forgejo.romaine.life/ordos/ambience/sim"
 )
 
 const (

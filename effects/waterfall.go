@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/romaine-life/ambience/sim"
+	"forgejo.romaine.life/ordos/ambience/sim"
 )
 
 // Waterfall is the waterfall effect's definition.

@@ -5,7 +5,7 @@ import (
 	"math"
 	"math/rand"
 
-	"github.com/romaine-life/ambience/sim"
+	"forgejo.romaine.life/ordos/ambience/sim"
 )
 
 const devRandomSeedMixer int64 = 0x5deece66d

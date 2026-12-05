@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/romaine-life/ambience/rngutil"
-	"github.com/romaine-life/ambience/sim"
+	"forgejo.romaine.life/ordos/ambience/rngutil"
+	"forgejo.romaine.life/ordos/ambience/sim"
 )
 
 const (

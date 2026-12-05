@@ -6,7 +6,7 @@ import (
 	"math"
 	"sync"
 
-	"github.com/romaine-life/ambience/rngutil"
+	"forgejo.romaine.life/ordos/ambience/rngutil"
 )
 
 // RainOnWindowConfig tunes the rain-on-window effect. The effect is a single

@@ -5,7 +5,7 @@ import (
 	"math"
 	"sync"
 
-	"github.com/romaine-life/ambience/rngutil"
+	"forgejo.romaine.life/ordos/ambience/rngutil"
 )
 
 // BurningTrees is a row of pixel-art trees along the bottom of the frame.

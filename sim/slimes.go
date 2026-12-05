@@ -5,7 +5,7 @@ import (
 	"math"
 	"sync"
 
-	"github.com/romaine-life/ambience/rngutil"
+	"forgejo.romaine.life/ordos/ambience/rngutil"
 )
 
 // Slimes is a meadow with a row of pixel-art slime blobs sitting on the grass

@@ -6,7 +6,7 @@ themselves are work packages in OpenProject's AMBIENCE project; this
 file is the human-readable overview and promotion record.
 
 > The original rolling list (issue #9 in the retired `nelsong6/ambience`) did not
-> survive the move to `romaine-life/ambience`, so promotion status lives here now.
+> survive the move to `ordos/ambience`, so promotion status lives here now.
 
 Build references when promoting one of these: [docs/effects-cookbook.md](effects-cookbook.md)
 (file pattern + touchpoint checklist) and [docs/dev-endpoints.md](dev-endpoints.md)

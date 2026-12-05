@@ -14,6 +14,6 @@ CI's Key Vault data-plane access comes from the subscription-scope
 Live-control admins sign in through **auth.romaine.life** (OIDC,
 authorization-code + PKCE), like every other romaine.life app — see
 `chart/ambience` `authority.controlAuth.oidc` and the `ambience` trusted client
-in `romaine-life/auth`. The old standalone single-tenant `ambience-oauth` Entra
+in `ordos/auth`. The old standalone single-tenant `ambience-oauth` Entra
 app (and its `ambience-oauth-client-id` Key Vault secret) was retired in 2026-06
 because it rejected personal Microsoft accounts.

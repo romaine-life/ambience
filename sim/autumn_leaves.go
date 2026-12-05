@@ -5,7 +5,7 @@ import (
 	"math"
 	"sync"
 
-	"github.com/romaine-life/ambience/rngutil"
+	"forgejo.romaine.life/ordos/ambience/rngutil"
 )
 
 // AutumnLeavesConfig keeps the lightweight ProceduralConfig shape so the

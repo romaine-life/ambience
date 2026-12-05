@@ -2,7 +2,7 @@
 
 package main
 
-import "github.com/romaine-life/ambience/effects"
+import "forgejo.romaine.life/ordos/ambience/effects"
 
 // Full effect registry — every effect the server's own site/runtime can render.
 // This is the default build (no extra tags), so the produced ambience.wasm is

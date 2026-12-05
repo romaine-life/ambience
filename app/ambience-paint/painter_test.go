@@ -1,4 +1,4 @@
-package main
+package ambiencepaint
 
 import (
 	"bufio"
@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/romaine-life/ambience/effects"
+	"forgejo.romaine.life/ordos/ambience/effects"
 )
 
 type frame struct {

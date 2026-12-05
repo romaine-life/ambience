@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/romaine-life/ambience/rngutil"
+	"forgejo.romaine.life/ordos/ambience/rngutil"
 )
 
 // defaultRotationCadenceTicks is 10 minutes — the middle of the

@@ -4,7 +4,7 @@ import (
 	"image/color"
 	"sync"
 
-	"github.com/romaine-life/ambience/rngutil"
+	"forgejo.romaine.life/ordos/ambience/rngutil"
 )
 
 // Meadow is at-terminal's dusk meadow (ATT-33) as an ambience effect

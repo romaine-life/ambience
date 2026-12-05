@@ -31,8 +31,8 @@ import (
 	"sync"
 	"time"
 
+	"forgejo.romaine.life/ordos/ambience/sim"
 	"github.com/mattn/go-sixel"
-	"github.com/romaine-life/ambience/sim"
 )
 
 // Config tunes a Client.

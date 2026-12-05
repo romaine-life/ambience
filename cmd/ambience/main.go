@@ -50,7 +50,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/romaine-life/logline"
+	"forgejo.romaine.life/ordos/logline"
 )
 
 const (
@@ -110,7 +110,7 @@ var webFS embed.FS
 var shared *atmosphere
 var controlAuth *controlAuthenticator
 
-// stdout is the service's log: the estate's one log line (romaine-life/logline, AHT-204),
+// stdout is the service's log: the estate's one log line (ordos/logline, AHT-204),
 // which the cluster ships.
 var stdout = logline.New(os.Stdout)
 

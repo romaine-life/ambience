@@ -13,8 +13,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/romaine-life/ambience/rngutil"
-	"github.com/romaine-life/ambience/sim"
+	"forgejo.romaine.life/ordos/ambience/rngutil"
+	"forgejo.romaine.life/ordos/ambience/sim"
 )
 
 type Scene struct {

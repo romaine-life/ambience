@@ -20,7 +20,7 @@ builds:
     flags: [-p=4, -trimpath]
     ldflags: >-
       -s -w
-      {{ if isEnvSet "VERSION" }}-X main.version={{ .Env.VERSION }}{{ end }}
+      {{ if isEnvSet "VERSION" }}-X main.version={{ .Env.VERSION }} -X forgejo.romaine.life/ordos/buildinfo.version={{ .Env.VERSION }}{{ end }}
 
   - <<: *windows
     id: client-demo

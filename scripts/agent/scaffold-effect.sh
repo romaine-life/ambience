@@ -80,7 +80,7 @@ import (
 	"math"
 	"sync"
 
-	"github.com/romaine-life/ambience/rngutil"
+	"forgejo.romaine.life/ordos/ambience/rngutil"
 )
 
 // __PASCAL__Config tunes the __SLUG__ effect. Replace these starter knobs
@@ -514,7 +514,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/romaine-life/ambience/sim"
+	"forgejo.romaine.life/ordos/ambience/sim"
 )
 
 // __PASCAL__ is the __SLUG__ effect's definition.

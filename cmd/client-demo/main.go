@@ -23,7 +23,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/romaine-life/ambience/terminal"
+	"forgejo.romaine.life/ordos/ambience/terminal"
 )
 
 func main() {
