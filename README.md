@@ -332,7 +332,7 @@ The intended production deploy loop is:
 
 1. Merge the checked code PR into `main`.
 2. Let Forgejo CI publish the image and submit its checked chart-pin PR to
-   merge-queue.
+   anvil.
 3. Let ArgoCD read the GitHub push mirror and reconcile the chart change, or manually refresh/sync
    it if you want a faster rollout.
 
