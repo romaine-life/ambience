@@ -4,7 +4,6 @@ Shared-world ambient pixel-art effect system. Server coordinates state;
 every client (browser canvas, terminal sixel) runs its own sim replica
 that receives config + event broadcasts via SSE. Conceptually independent
 of fzt — the name only matches the domain (`ambience.romaine.life`).
-Read `D:/shell-config/setup/claude/CLAUDE.md` for global Claude config.
 
 **The goal** (AMBIENCE-1, AMBIENCE-50): one shared world that every open
 screen shows at the same moment, like synchronized displays rather than
