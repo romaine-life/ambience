@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 // BurningTrees is the burning-trees effect's definition.

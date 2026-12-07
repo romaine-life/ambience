@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 // BirdsOnAWire is the birds-on-a-wire effect's definition.

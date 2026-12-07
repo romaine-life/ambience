@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 // RainOnWindow is the rain-on-window effect's definition.

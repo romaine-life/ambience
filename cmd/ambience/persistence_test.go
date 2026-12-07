@@ -9,7 +9,7 @@ import (
 	"github.com/Azure/azure-sdk-for-go/sdk/azcore"
 	"github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 // memoryStore is the in-memory persistenceStore used by tests that exercise

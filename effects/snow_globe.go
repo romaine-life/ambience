@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 // SnowGlobe is the snow-globe effect's definition.

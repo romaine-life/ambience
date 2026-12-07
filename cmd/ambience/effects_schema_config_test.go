@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"testing"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 // schemaConfigPinEpsilon is the float tolerance for comparing the live

@@ -5,7 +5,7 @@ package main
 import (
 	"os"
 
-	ambiencepaint "forgejo.romaine.life/ordos/ambience/app/ambience-paint"
+	ambiencepaint "forgejo.romaine.life/ix/ambience/app/ambience-paint"
 )
 
 func main() { os.Exit(ambiencepaint.Run(os.Args[1:])) }

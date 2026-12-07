@@ -5,7 +5,7 @@ import (
 	"math"
 	"sync"
 
-	"forgejo.romaine.life/ordos/ambience/rngutil"
+	"forgejo.romaine.life/ix/ambience/rngutil"
 )
 
 // Tetris is an ambient tetromino effect. Pieces descend slowly into a fixed

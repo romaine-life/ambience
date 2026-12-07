@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 func TestLoadAppConfigFromEnvRequiresAuthorityURLForEdge(t *testing.T) {

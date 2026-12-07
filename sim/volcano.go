@@ -5,7 +5,7 @@ import (
 	"math"
 	"sync"
 
-	"forgejo.romaine.life/ordos/ambience/rngutil"
+	"forgejo.romaine.life/ix/ambience/rngutil"
 )
 
 type VolcanoConfig = ProceduralConfig

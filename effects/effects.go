@@ -14,7 +14,7 @@ import (
 	"sort"
 	"sync"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 // Envelope is the generic server/client wire shape for one effect's own

@@ -5,7 +5,7 @@ import (
 	"math"
 	"sync"
 
-	"forgejo.romaine.life/ordos/ambience/rngutil"
+	"forgejo.romaine.life/ix/ambience/rngutil"
 )
 
 // Bog is a still, murky bog whose only motion is methane bubbles welling up

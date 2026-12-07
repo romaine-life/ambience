@@ -11,7 +11,7 @@ import (
 	"os"
 	"time"
 
-	"forgejo.romaine.life/ordos/ambience/terminal"
+	"forgejo.romaine.life/ix/ambience/terminal"
 )
 
 func main() {

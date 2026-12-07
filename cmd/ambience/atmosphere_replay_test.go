@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 func TestAtmosphereReplayAfterLastEventID(t *testing.T) {

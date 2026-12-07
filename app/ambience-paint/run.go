@@ -23,8 +23,8 @@ import (
 	"os"
 	"runtime"
 
-	"forgejo.romaine.life/ordos/ambience/effects"
-	"forgejo.romaine.life/ordos/buildinfo"
+	"forgejo.romaine.life/ix/ambience/effects"
+	"forgejo.romaine.life/ix/buildinfo"
 )
 
 // Run is ambience-paint with its arguments (the role's argv after its name), and

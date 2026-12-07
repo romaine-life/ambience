@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"forgejo.romaine.life/ordos/logline"
+	"forgejo.romaine.life/ix/logline"
 )
 
 const (

@@ -6,7 +6,7 @@ import (
 	"math"
 	"sync"
 
-	"forgejo.romaine.life/ordos/ambience/rngutil"
+	"forgejo.romaine.life/ix/ambience/rngutil"
 )
 
 // CaveCrystals grows a slow field of faceted crystals along a cave floor.

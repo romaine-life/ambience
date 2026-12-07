@@ -1,10 +1,10 @@
-module forgejo.romaine.life/ordos/ambience
+module forgejo.romaine.life/ix/ambience
 
 go 1.26.1
 
 require (
-	forgejo.romaine.life/ordos/buildinfo v0.1.6
-	forgejo.romaine.life/ordos/logline v0.1.9
+	forgejo.romaine.life/ix/buildinfo v0.1.15
+	forgejo.romaine.life/ix/logline v0.1.13
 	github.com/Azure/azure-sdk-for-go/sdk/azcore v1.20.0
 	github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.13.1
 	github.com/Azure/azure-sdk-for-go/sdk/data/azcosmos v1.4.2

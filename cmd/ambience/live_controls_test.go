@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 func withSharedControlTestState(t *testing.T, a *atmosphere) {

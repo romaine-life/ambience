@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"forgejo.romaine.life/ordos/ambience/rngutil"
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/rngutil"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 // Effects that expose scene interpolation can drift between the previous scene

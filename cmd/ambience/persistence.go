@@ -7,8 +7,8 @@ import (
 	"os"
 	"time"
 
-	"forgejo.romaine.life/ordos/ambience/rngutil"
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/rngutil"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 const defaultPersistInterval = 30 * time.Second

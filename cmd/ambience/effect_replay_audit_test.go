@@ -8,7 +8,7 @@ import (
 	"sort"
 	"testing"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 func TestLiveEffectReplayAudit(t *testing.T) {

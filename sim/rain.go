@@ -11,7 +11,7 @@ import (
 	"math"
 	"sync"
 
-	"forgejo.romaine.life/ordos/ambience/rngutil"
+	"forgejo.romaine.life/ix/ambience/rngutil"
 )
 
 // Pixel is one cell in the grid. Filled=false means transparent/empty.

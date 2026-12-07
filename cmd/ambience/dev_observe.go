@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 const (

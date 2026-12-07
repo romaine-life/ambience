@@ -5,7 +5,7 @@ import (
 	"sort"
 	"testing"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 // lifecycleGuardMaxTicks bounds how long the guard will step an effect while

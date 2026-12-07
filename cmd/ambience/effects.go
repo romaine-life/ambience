@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"net/url"
 
-	"forgejo.romaine.life/ordos/ambience/effects"
-	"forgejo.romaine.life/ordos/ambience/rngutil"
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/effects"
+	"forgejo.romaine.life/ix/ambience/rngutil"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 // The effect registry and runtime contract live in package effects, shared

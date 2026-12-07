@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 func TestRandomizedDevConfigStaysWithinSchemaBounds(t *testing.T) {

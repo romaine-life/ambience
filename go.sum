@@ -1,7 +1,7 @@
-forgejo.romaine.life/ordos/buildinfo v0.1.6 h1:nIEDFNH282oTOqou06W98E4bvw2b603N4g2GEh5F3sI=
-forgejo.romaine.life/ordos/buildinfo v0.1.6/go.mod h1:azUOy/vdqIBGZFrRfaqNZ51+nQDWirEwE1XP8h2O1J0=
-forgejo.romaine.life/ordos/logline v0.1.9 h1:iVjVSEXgVIlIZBRNdqkA56NC1By9nQm0U9eQGP09nHw=
-forgejo.romaine.life/ordos/logline v0.1.9/go.mod h1:Nbsi7M7EPLlWXjZbecM7C+/+Iv5UKj9hfRr6Rl/GYoE=
+forgejo.romaine.life/ix/buildinfo v0.1.15 h1:EX6ojmViUegaD9WZJYd6B2iFozDGLRoUV/OCXPCDufw=
+forgejo.romaine.life/ix/buildinfo v0.1.15/go.mod h1:Dz4M/kekOLsEOrGLa1DHmxxdCn2MExJSlTWR31aTNJ8=
+forgejo.romaine.life/ix/logline v0.1.13 h1:xb7bsSNc55qm67Hbk7h0LakKzNGV8r35r6CPYZtSt7Y=
+forgejo.romaine.life/ix/logline v0.1.13/go.mod h1:lES/tc73tA00Wc6lXhGH6BoT0QABQTMaYri51X2rln0=
 github.com/Azure/azure-sdk-for-go v68.0.0+incompatible h1:fcYLmCpyNYRnvJbPerq7U0hS+6+I79yEDJBqVNcqUzU=
 github.com/Azure/azure-sdk-for-go v68.0.0+incompatible/go.mod h1:9XXNKU+eRnpl9moKnB4QOLf1HestfXbmab5FXxiDBjc=
 github.com/Azure/azure-sdk-for-go/sdk/azcore v1.20.0 h1:JXg2dwJUmPB9JmtVmdEB16APJ7jurfbY5jnfXpJoRMc=

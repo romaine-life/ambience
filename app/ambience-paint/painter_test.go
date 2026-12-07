@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"forgejo.romaine.life/ordos/ambience/effects"
+	"forgejo.romaine.life/ix/ambience/effects"
 )
 
 type frame struct {

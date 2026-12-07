@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"forgejo.romaine.life/ordos/ambience/rngutil"
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/rngutil"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 func init() {

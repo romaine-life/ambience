@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"syscall/js"
 
-	"forgejo.romaine.life/ordos/ambience/effects"
-	"forgejo.romaine.life/ordos/ambience/sim"
+	"forgejo.romaine.life/ix/ambience/effects"
+	"forgejo.romaine.life/ix/ambience/sim"
 )
 
 type runtime struct {

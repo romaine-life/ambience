@@ -298,7 +298,7 @@ Consumers:
   another quick stat roll on the active effect.
 - **fzt-showcase** — `<canvas data-ambience>` behind the WASM DOS terminal.
 - **my-homepage** — `<canvas data-ambience>` behind the fzt bookmark terminal.
-- **fzt-automate** (terminal) — imports `forgejo.romaine.life/ordos/ambience/terminal`,
+- **fzt-automate** (terminal) — imports `forgejo.romaine.life/ix/ambience/terminal`,
   paints sixel via `tui.PostFrameHook`. Currently has known rendering
   issues tracked in #11–#15; on pause.
 

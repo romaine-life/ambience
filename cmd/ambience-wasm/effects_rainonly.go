@@ -2,7 +2,7 @@
 
 package main
 
-import "forgejo.romaine.life/ordos/ambience/effects"
+import "forgejo.romaine.life/ix/ambience/effects"
 
 // Rain-scoped effect registry, selected with `-tags rainonly`. This builds the
 // client artifact (ambience-rain.wasm) that single-effect consumers vendor —
