@@ -7,6 +7,7 @@ const struct ambience_effect_def *const ambience_effects[] = {
     &ambience_aurora,
     &ambience_autumn_leaves,
     &ambience_beach,
+    &ambience_campfire,
     &ambience_meadow,
     &ambience_snow,
 };
