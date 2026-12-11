@@ -53,6 +53,52 @@ TEST(the_window_reads_the_names) {
     CHECK(!ambience_effect_exists(STR("")));
 }
 
+// Every event a knob names fires and is logged, and an unknown one doesn't; then the effect's
+// snapshot and its restart-safe state each restore the same frame in another of its kind.
+TEST(every_event_fires_and_restores) {
+    for (size_t i = 0; i < ambience_effects_len; i++) {
+        const struct ambience_effect_def *def = ambience_effects[i];
+        struct ambience_effect *e = ambience_effect_new(alloc_heap(), def, 48, 27, 11, nullptr);
+        CHECK(!def->trigger(e->self, STR("no-such-event")));
+        for (size_t k = 0; k < def->knob_count; k++) {
+            str trigger = def->knobs[k].trigger;
+            if (trigger.len == 0) {
+                continue;
+            }
+            size_t logged = def->log(e->self)->len;
+            CHECK(def->trigger(e->self, trigger));
+            CHECK(def->log(e->self)->len > logged);
+            for (int t = 0; t < 7; t++) {
+                def->step(e->self);
+            }
+        }
+        def->entropy(e->self, 987654321);
+
+        struct buf b;
+        buf_init(&b, alloc_heap());
+        struct error err;
+        ambience_effect_snapshot(e, &b);
+        struct ambience_effect *snap = ambience_effect_new(alloc_heap(), def, 16, 9, 2, nullptr);
+        CHECK(ambience_effect_restore(snap, buf_str(&b), &err) == status_ok);
+        b.len = 0;
+        ambience_effect_persist(e, &b);
+        struct ambience_effect *saved = ambience_effect_new(alloc_heap(), def, 16, 9, 3, nullptr);
+        CHECK(ambience_effect_restore_persisted(saved, buf_str(&b), &err) == status_ok);
+        for (int t = 0; t < 30; t++) {
+            def->step(e->self);
+            def->step(snap->self);
+            def->step(saved->self);
+        }
+        CHECK(ambience_grid_equal(def->frame(e->self), def->frame(snap->self)));
+        CHECK(ambience_grid_equal(def->frame(e->self), def->frame(saved->self)));
+        EXPECT_EQ(def->tick(snap->self), def->tick(e->self));
+        buf_drop(&b);
+        ambience_effect_drop(e);
+        ambience_effect_drop(snap);
+        ambience_effect_drop(saved);
+    }
+}
+
 // Each effect's settings go on the wire and come back as they were.
 TEST(settings_round_trip_on_the_wire) {
     for (size_t i = 0; i < ambience_effects_len; i++) {

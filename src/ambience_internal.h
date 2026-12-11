@@ -245,8 +245,131 @@ struct ambience_effect_def {
     struct ambience_log *(*log)(void *self);
 };
 
+// A knob of a settings struct whose fields are all doubles, as the procedural effects' are (the
+// Go keeps their settings in a map of float64).
+#define AMBIENCE_KNOB(type_, field, key_, label_, slot_, group_, kind, min_, max_, step_, def_, trigger_, desc) \
+    {.key = AMBIENCE_S(key_),                                                                                    \
+     .label = AMBIENCE_S(label_),                                                                                \
+     .group = AMBIENCE_S(group_),                                                                                \
+     .description = AMBIENCE_S(desc),                                                                            \
+     .trigger = AMBIENCE_S(trigger_),                                                                            \
+     .min = (min_),                                                                                              \
+     .max = (max_),                                                                                              \
+     .step = (step_),                                                                                            \
+     .def = (def_),                                                                                              \
+     .offset = offsetof(type_, field),                                                                           \
+     .slot = ambience_slot_##slot_,                                                                              \
+     .type = ambience_knob_##kind,                                                                               \
+     .store = ambience_store_double}
+
+// ---- what the procedural effects share (the Go's ProceduralState and proceduralRenderState)
+
+// The Go's math.Pi.
+constexpr double AMBIENCE_PI = 3.14159265358979323846;
+
+// Timer and value slots an effect may name (by its own enum).
+constexpr int AMBIENCE_PROC_SLOTS = 8;
+
+// A procedural effect's simulation: its grid, generator, log and tick, and named timers and values
+// (the Go's Timers and Values maps). A running timer counts down a tick each step; a value is
+// absent until set, and reads as a fallback while absent.
+struct ambience_proc {
+    struct allocator *a;
+    struct ambience_grid grid;
+    struct ambience_rng rng;
+    struct ambience_log log;
+    int64_t tick;
+    int32_t timers[AMBIENCE_PROC_SLOTS];
+    double values[AMBIENCE_PROC_SLOTS];
+    uint32_t has_value; // a bit per value slot set
+};
+
+void ambience_proc_init(struct ambience_proc *p, struct allocator *a, int w, int h, int64_t seed);
+void ambience_proc_drop(struct ambience_proc *p);
+void ambience_proc_resize(struct ambience_proc *p, int w, int h);
+// The tick on by one and every running timer down by one: the start of each Go Step.
+void ambience_proc_advance(struct ambience_proc *p);
+void ambience_proc_set(struct ambience_proc *p, int slot, double v);
+void ambience_proc_unset(struct ambience_proc *p, int slot);
+double ambience_proc_value(const struct ambience_proc *p, int slot, double fallback);
+// The state on the wire: tick, lifecycle, timers, values, generator. A snapshot and the persisted
+// state are the same bytes, as the Go's two structs hold the same fields.
+void ambience_proc_put(const struct ambience_proc *p, enum ambience_lifecycle l, struct buf *out);
+// Reads what put wrote; the lifecycle is read past (it follows from the timers), and a generator
+// state of 0 leaves the generator as it is. Nothing changes when the bytes are cut short.
+void ambience_proc_get(struct ambience_proc *p, struct ambience_wire *in);
+// The calls that are the same for every procedural effect, whose state starts with its struct
+// ambience_proc (self is the effect's own struct).
+void ambience_proc_drop_self(void *self);
+void ambience_proc_resize_self(void *self, int w, int h);
+STATUS enum status ambience_proc_get_self(void *self, struct ambience_wire *in, struct error *err);
+void ambience_proc_entropy_self(void *self, int64_t delta);
+int64_t ambience_proc_tick_self(void *self);
+struct ambience_log *ambience_proc_log_self(void *self);
+// A whole number from a setting (the Go's intCfg).
+int ambience_proc_int(double v);
+// An ending's length: its fade and its linger (at least 0), at least 1.
+int ambience_proc_ending_total(double dur, double linger);
+// The default of the knob at offset in a table, for a settle's fallbacks.
+double ambience_knob_default(const struct ambience_knob *knobs, size_t count, size_t offset);
+// base jittered by up to spread either way, at least 1 (the Go's jitterInt).
+int ambience_jitter_int(struct ambience_rng *rng, int base, double spread);
+
+// Painting a procedural frame onto the effect's grid, from its seed (the generator's state, so a
+// frame is a function of the state) and tick.
+struct ambience_canvas {
+    struct ambience_grid *g;
+    int w, h;
+    int64_t tick;
+    uint64_t seed;
+};
+
+// The grid emptied, for a frame painted from nothing.
+struct ambience_canvas ambience_canvas_over(struct ambience_proc *p);
+// A fixed pseudo-random number in [0, 1) for i, from the seed.
+double ambience_canvas_hash(const struct ambience_canvas *c, int i);
+void ambience_fill_rect(struct ambience_canvas *c, int x0, int y0, int w, int h, struct ambience_rgba col);
+void ambience_fill_rect_alpha(struct ambience_canvas *c, int x0, int y0, int w, int h, struct ambience_rgba col,
+                              double alpha);
+void ambience_paint_px(struct ambience_canvas *c, int x, int y, struct ambience_rgba col);
+void ambience_paint_px_alpha(struct ambience_canvas *c, int x, int y, struct ambience_rgba col, double alpha);
+// Over the cell at (x, y), inside the grid: replaced when alpha is 1 or the cell empty, else mixed.
+void ambience_blend(struct ambience_canvas *c, int x, int y, struct ambience_rgba col, double alpha);
+// Every row from top's colour to bottom's.
+void ambience_vertical_gradient(struct ambience_canvas *c, struct ambience_rgba top, struct ambience_rgba bottom);
+// Stars: density of the cells above max_y, each one cell of col.
+void ambience_star_speckles(struct ambience_canvas *c, double density, struct ambience_rgba col, int max_y);
+
+static inline int ambience_imax(int a, int b) {
+    return a > b ? a : b;
+}
+static inline int ambience_imin(int a, int b) {
+    return a < b ? a : b;
+}
+static inline double ambience_dmax(double a, double b) {
+    return a > b ? a : b;
+}
+static inline double ambience_dmin(double a, double b) {
+    return a < b ? a : b;
+}
+double ambience_clamp01(double v);
+// v mod m, bit for bit as fmod, quicker for v in [0, 3m).
+double ambience_mod_small(double v, double m);
+// v mod m in [0, m); 0 when m is 0.
+double ambience_positive_mod(double v, double m);
+// Hue in degrees, saturation and lightness in [0, 1].
+struct ambience_rgba ambience_hsl_to_rgb(double h, double s, double l);
+// hsl_to_rgb with the hue wrapped and the rest clamped (the renderer's hsl).
+struct ambience_rgba ambience_hsl(double hue, double sat, double light);
+struct ambience_rgba ambience_mix(struct ambience_rgba a, struct ambience_rgba b, double t);
+// How far through a phase of total ticks with left to go, in [0, 1].
+double ambience_phase_progress(int total, int left);
+
 // Each effect's definition, in its own file.
+extern const struct ambience_effect_def ambience_aurora;
+extern const struct ambience_effect_def ambience_autumn_leaves;
 extern const struct ambience_effect_def ambience_meadow;
+extern const struct ambience_effect_def ambience_snow;
 
 // Every effect, sorted by name (the Go's effects.All).
 extern const struct ambience_effect_def *const ambience_effects[];
