@@ -1,0 +1,8 @@
+# What ix/ambience builds against (pipeline-templates suites/c/uses.mjs).
+ix/base
+ix/platform
+# platform/core.h, which has the painter's clocks, includes <logline.h>.
+ix/logline
+# The painter's transcendental functions, one pinned source on every PC (kb
+# c-world-ambience-port): ix/ix release/outside.pin's musl-math.
+musl-math

@@ -16,3 +16,4 @@ cmd/ambience/web/wasm_exec.js
 .shot-profile/
 .terraform/
 **/.terraform/
+/out/
