@@ -375,6 +375,7 @@ extern const struct ambience_effect_def ambience_campfire;
 extern const struct ambience_effect_def ambience_distant_storm;
 extern const struct ambience_effect_def ambience_lighthouse;
 extern const struct ambience_effect_def ambience_meadow;
+extern const struct ambience_effect_def ambience_mysterious_man;
 extern const struct ambience_effect_def ambience_snow;
 
 // Every effect, sorted by name (the Go's effects.All).
