@@ -17,7 +17,7 @@ struct ambience_effect *ambience_effect_new(struct allocator *a, const struct am
     unsigned char *s = alloc_grab_zeroed(a, 1, def->settings_size, alignof(max_align_t), ALLOC_SITE);
     if (settings != nullptr) {
         memcpy(s, settings, def->settings_size);
-    } else {
+    } else if (!def->bare_zero) {
         ambience_settings_defaults(def->knobs, def->knob_count, s);
     }
     if (def->settle != nullptr) {
