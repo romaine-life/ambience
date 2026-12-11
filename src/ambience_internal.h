@@ -407,6 +407,7 @@ extern const struct ambience_effect_def ambience_slimes;
 extern const struct ambience_effect_def ambience_snow;
 extern const struct ambience_effect_def ambience_snow_globe;
 extern const struct ambience_effect_def ambience_starfield;
+extern const struct ambience_effect_def ambience_tetris;
 extern const struct ambience_effect_def ambience_train;
 extern const struct ambience_effect_def ambience_underwater;
 extern const struct ambience_effect_def ambience_volcano;
