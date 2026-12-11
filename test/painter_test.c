@@ -93,6 +93,8 @@ TEST(grid_covers_the_window_at_a_whole_scale) {
         {"meadow", 1920, 1080, 384, 216, 5},
         {"meadow", 1921, 1080, 385, 216, 5},
         {"meadow", 2560, 1440, 366, 206, 7},
+        {"rain", 1920, 1080, 320, 180, 6},
+        {"aurora", 1920, 1080, 384, 216, 5},
         {"meadow", 100, 50, 100, 50, 1},
     };
     struct ambience_paint p;
@@ -131,24 +133,32 @@ TEST(show_waits_for_a_size_and_resumes_where_it_stood) {
     ambience_paint_step(&p, 500);
     int64_t tick = shown_tick(&p);
 
-    // Showing it again keeps its simulation and paints once.
+    // Rain, at its own height (180 rows, scale 6); the meadow waits while it shows.
+    ambience_paint_show(&p, ambience_effect_find(STR("rain")));
+    EXPECT_EQ(r.frames, 2);
+    EXPECT_EQ(r.w, 320);
+    EXPECT_EQ(r.h, 180);
+    EXPECT_EQ(r.scale, 6);
+    ambience_paint_step(&p, 30);
+
+    // Showing the meadow again keeps its simulation and paints once.
     ambience_paint_show(&p, meadow);
     EXPECT_EQ(shown_tick(&p), tick);
-    EXPECT_EQ(r.frames, 2);
+    EXPECT_EQ(r.frames, 3);
 
     // Held, a resize paints one frame at the new size from where it stands, and stays held.
     ambience_paint_hold(&p);
     CHECK(!ambience_paint_moving(&p));
-    EXPECT_EQ(r.frames, 2);
-    ambience_paint_size(&p, 800, 600);
     EXPECT_EQ(r.frames, 3);
+    ambience_paint_size(&p, 800, 600);
+    EXPECT_EQ(r.frames, 4);
     EXPECT_EQ(r.w, 800 / 3 + 1);
     CHECK(!ambience_paint_moving(&p));
     EXPECT_EQ(shown_tick(&p), tick);
 
     // A size of nothing is ignored.
     ambience_paint_size(&p, 0, 600);
-    EXPECT_EQ(r.frames, 3);
+    EXPECT_EQ(r.frames, 4);
 
     ambience_paint_resume(&p);
     CHECK(ambience_paint_moving(&p));
