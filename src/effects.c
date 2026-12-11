@@ -24,6 +24,7 @@ const struct ambience_effect_def *const ambience_effects[] = {
     &ambience_slimes,
     &ambience_snow,
     &ambience_snow_globe,
+    &ambience_spider_web,
     &ambience_starfield,
     &ambience_tetris,
     &ambience_train,

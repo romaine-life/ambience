@@ -410,6 +410,7 @@ extern const struct ambience_effect_def ambience_rowboat;
 extern const struct ambience_effect_def ambience_slimes;
 extern const struct ambience_effect_def ambience_snow;
 extern const struct ambience_effect_def ambience_snow_globe;
+extern const struct ambience_effect_def ambience_spider_web;
 extern const struct ambience_effect_def ambience_starfield;
 extern const struct ambience_effect_def ambience_tetris;
 extern const struct ambience_effect_def ambience_train;
