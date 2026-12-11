@@ -72,10 +72,16 @@ static void crystal_settle(void *settings) {
         s->glow_pulse = 0.64;
     }
     s->glow_pulse = fmax(0.08, fmin(1.6, s->glow_pulse));
-    if (s->hue == 0) {
+    if (ambience_unset(s->hue)) {
         s->hue = 276;
     }
+    // Into [0, 360), where the Go leaves a hue below -360 negative and takes one that wraps to 0
+    // (360) for unset when it settles again.
     s->hue = musl_fmod(s->hue + 360, 360);
+    if (s->hue < 0) {
+        s->hue += 360;
+    }
+    s->hue = ambience_kept_zero(s->hue);
 }
 
 // The wait before the next vision forms of itself: 20 to 40 seconds at the default chance,

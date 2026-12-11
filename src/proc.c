@@ -149,6 +149,14 @@ double ambience_canvas_hash(const struct ambience_canvas *c, int i) {
     return x - floor(x);
 }
 
+bool ambience_unset(double v) {
+    return v == 0 && !signbit(v);
+}
+
+double ambience_kept_zero(double v) {
+    return v == 0 ? -0.0 : v;
+}
+
 double ambience_clamp01(double v) {
     if (v < 0) {
         return 0;
