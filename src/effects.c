@@ -17,6 +17,7 @@ const struct ambience_effect_def *const ambience_effects[] = {
     &ambience_snow_globe,
     &ambience_starfield,
     &ambience_train,
+    &ambience_underwater,
 };
 
 const size_t ambience_effects_len = sizeof ambience_effects / sizeof ambience_effects[0];
