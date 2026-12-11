@@ -15,22 +15,22 @@ struct grids_setting {
     double value;
 };
 
-// An effect of w x h cells, seeded, with settings changed from the defaults (count of them).
+// An effect of w x h cells, seeded, made with settings changed from the defaults (count of them),
+// as the Go's NewX(w, h, seed, cfg) makes one: an effect that draws from its generator as it starts
+// (snow globe's first shake) draws with those settings.
 static inline struct ambience_effect *grids_effect(const struct ambience_effect_def *def, int w, int h, int64_t seed,
                                                    const struct grids_setting *set, size_t count) {
-    struct ambience_effect *e = ambience_effect_new(alloc_heap(), def, w, h, seed, nullptr);
     alignas(max_align_t) unsigned char s[1024];
     if (def->settings_size > sizeof s) {
         fault("grids_effect: the settings don't fit the test's");
     }
-    memcpy(s, def->settings(e->self), def->settings_size);
+    ambience_settings_defaults(def->knobs, def->knob_count, s);
     for (size_t i = 0; i < count; i++) {
         if (!ambience_settings_set(def->knobs, def->knob_count, s, str_from(set[i].key), set[i].value)) {
             fault("grids_effect: no such setting");
         }
     }
-    ambience_effect_configure(e, s);
-    return e;
+    return ambience_effect_new(alloc_heap(), def, w, h, seed, s);
 }
 
 static inline void grids_steps(struct ambience_effect *e, int n) {
