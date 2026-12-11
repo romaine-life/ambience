@@ -368,6 +368,7 @@ double ambience_phase_progress(int total, int left);
 // Each effect's definition, in its own file.
 extern const struct ambience_effect_def ambience_aurora;
 extern const struct ambience_effect_def ambience_autumn_leaves;
+extern const struct ambience_effect_def ambience_beach;
 extern const struct ambience_effect_def ambience_meadow;
 extern const struct ambience_effect_def ambience_snow;
 
