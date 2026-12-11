@@ -245,22 +245,40 @@ struct ambience_effect_def {
     struct ambience_log *(*log)(void *self);
 };
 
+// A knob of a settings struct, its field stored as a double, int or bool (store_), as the Go's
+// config structs keep them.
+#define AMBIENCE_KNOB_AS(store_, type_, field, key_, label_, slot_, group_, kind, min_, max_, step_, def_, trigger_, desc) \
+    {.key = AMBIENCE_S(key_),                                                                                               \
+     .label = AMBIENCE_S(label_),                                                                                           \
+     .group = AMBIENCE_S(group_),                                                                                           \
+     .description = AMBIENCE_S(desc),                                                                                       \
+     .trigger = AMBIENCE_S(trigger_),                                                                                       \
+     .min = (min_),                                                                                                         \
+     .max = (max_),                                                                                                         \
+     .step = (step_),                                                                                                       \
+     .def = (def_),                                                                                                         \
+     .offset = offsetof(type_, field),                                                                                      \
+     .slot = ambience_slot_##slot_,                                                                                         \
+     .type = ambience_knob_##kind,                                                                                          \
+     .store = ambience_store_##store_}
+
 // A knob of a settings struct whose fields are all doubles, as the procedural effects' are (the
 // Go keeps their settings in a map of float64).
-#define AMBIENCE_KNOB(type_, field, key_, label_, slot_, group_, kind, min_, max_, step_, def_, trigger_, desc) \
-    {.key = AMBIENCE_S(key_),                                                                                    \
-     .label = AMBIENCE_S(label_),                                                                                \
-     .group = AMBIENCE_S(group_),                                                                                \
-     .description = AMBIENCE_S(desc),                                                                            \
-     .trigger = AMBIENCE_S(trigger_),                                                                            \
-     .min = (min_),                                                                                              \
-     .max = (max_),                                                                                              \
-     .step = (step_),                                                                                            \
-     .def = (def_),                                                                                              \
-     .offset = offsetof(type_, field),                                                                           \
-     .slot = ambience_slot_##slot_,                                                                              \
-     .type = ambience_knob_##kind,                                                                               \
-     .store = ambience_store_double}
+#define AMBIENCE_KNOB(type_, field, ...) AMBIENCE_KNOB_AS(double, type_, field, __VA_ARGS__)
+
+// Room for at least need items in a list of items with cap places, from allocator a, doubling.
+#define AMBIENCE_RESERVE(a, items, cap, need)                                              \
+    do {                                                                                   \
+        if ((size_t)(need) > (cap)) {                                                      \
+            size_t room_ = (cap) == 0 ? 8 : (cap) * 2;                                     \
+            while (room_ < (size_t)(need)) {                                               \
+                room_ *= 2;                                                                \
+            }                                                                              \
+            (items) = (items) == nullptr ? ALLOC(a, typeof(*(items)), room_)               \
+                                         : ALLOC_RESIZE(a, items, cap, room_);             \
+            (cap) = room_;                                                                 \
+        }                                                                                  \
+    } while (0)
 
 // ---- what the procedural effects share (the Go's ProceduralState and proceduralRenderState)
 
@@ -373,6 +391,7 @@ extern const struct ambience_effect_def ambience_autumn_leaves;
 extern const struct ambience_effect_def ambience_beach;
 extern const struct ambience_effect_def ambience_campfire;
 extern const struct ambience_effect_def ambience_distant_storm;
+extern const struct ambience_effect_def ambience_fireflies;
 extern const struct ambience_effect_def ambience_lighthouse;
 extern const struct ambience_effect_def ambience_meadow;
 extern const struct ambience_effect_def ambience_mysterious_man;
