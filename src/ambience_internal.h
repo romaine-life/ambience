@@ -421,6 +421,7 @@ extern const struct ambience_effect_def ambience_paper_lanterns;
 extern const struct ambience_effect_def ambience_pond;
 extern const struct ambience_effect_def ambience_rain_on_window;
 extern const struct ambience_effect_def ambience_rowboat;
+extern const struct ambience_effect_def ambience_sand;
 extern const struct ambience_effect_def ambience_slimes;
 extern const struct ambience_effect_def ambience_snow;
 extern const struct ambience_effect_def ambience_snow_globe;
