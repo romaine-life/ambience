@@ -382,6 +382,7 @@ extern const struct ambience_effect_def ambience_snow_globe;
 extern const struct ambience_effect_def ambience_starfield;
 extern const struct ambience_effect_def ambience_train;
 extern const struct ambience_effect_def ambience_underwater;
+extern const struct ambience_effect_def ambience_volcano;
 
 // Every effect, sorted by name (the Go's effects.All).
 extern const struct ambience_effect_def *const ambience_effects[];
