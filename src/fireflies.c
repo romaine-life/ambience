@@ -499,6 +499,7 @@ static struct ambience_log *fly_log(void *self) {
 
 const struct ambience_effect_def ambience_fireflies = {
     .name = AMBIENCE_S("fireflies"),
+    .bare_zero = true,
     .knobs = fly_knobs,
     .knob_count = sizeof fly_knobs / sizeof fly_knobs[0],
     .settings_size = sizeof(struct fly_settings),

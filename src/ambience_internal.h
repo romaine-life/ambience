@@ -211,6 +211,10 @@ struct ambience_effect_def {
     bool fresh_join;
     // Its ending holds a terminal look (lifecycle ended) until an intro, rather than resuming.
     bool ending_terminal;
+    // Given no settings, it starts from all zeros, as the Go's config struct does, for settle to fill
+    // (its withDefaults): a knob the Go leaves at zero then runs at zero, whatever its schema's
+    // default, which the dev panel and the scenes go by.
+    bool bare_zero;
     const struct ambience_knob *knobs;
     size_t knob_count;
     size_t settings_size;
@@ -389,6 +393,7 @@ double ambience_phase_progress(int total, int left);
 extern const struct ambience_effect_def ambience_aurora;
 extern const struct ambience_effect_def ambience_autumn_leaves;
 extern const struct ambience_effect_def ambience_beach;
+extern const struct ambience_effect_def ambience_burning_trees;
 extern const struct ambience_effect_def ambience_campfire;
 extern const struct ambience_effect_def ambience_distant_storm;
 extern const struct ambience_effect_def ambience_fireflies;
