@@ -413,6 +413,7 @@ extern const struct ambience_effect_def ambience_crystal_ball;
 extern const struct ambience_effect_def ambience_distant_storm;
 extern const struct ambience_effect_def ambience_dust;
 extern const struct ambience_effect_def ambience_fireflies;
+extern const struct ambience_effect_def ambience_lava_lamp;
 extern const struct ambience_effect_def ambience_lighthouse;
 extern const struct ambience_effect_def ambience_magic_portal;
 extern const struct ambience_effect_def ambience_meadow;
