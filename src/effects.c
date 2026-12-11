@@ -19,6 +19,7 @@ const struct ambience_effect_def *const ambience_effects[] = {
     &ambience_lighthouse,
     &ambience_meadow,
     &ambience_mysterious_man,
+    &ambience_paper_lanterns,
     &ambience_rowboat,
     &ambience_slimes,
     &ambience_snow,

@@ -405,6 +405,7 @@ extern const struct ambience_effect_def ambience_fireflies;
 extern const struct ambience_effect_def ambience_lighthouse;
 extern const struct ambience_effect_def ambience_meadow;
 extern const struct ambience_effect_def ambience_mysterious_man;
+extern const struct ambience_effect_def ambience_paper_lanterns;
 extern const struct ambience_effect_def ambience_rowboat;
 extern const struct ambience_effect_def ambience_slimes;
 extern const struct ambience_effect_def ambience_snow;
