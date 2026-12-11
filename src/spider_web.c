@@ -566,6 +566,15 @@ static void sw_roll(struct spider_web *e) {
     }
 }
 
+// Counts a timer down by a tick; true when it has just run out.
+static bool sw_count_down(int *ticks) {
+    if (*ticks <= 0) {
+        return false;
+    }
+    (*ticks)--;
+    return *ticks == 0;
+}
+
 static void sw_step(void *self) {
     struct spider_web *e = self;
     e->tick++;
@@ -578,23 +587,23 @@ static void sw_step(void *self) {
             e->droplets[i].glint_ticks--;
         }
     }
-    if (e->intro_ticks > 0 && --e->intro_ticks == 0) {
+    if (sw_count_down(&e->intro_ticks)) {
         e->intro_total = 0;
     }
-    if (e->sway_ticks > 0 && --e->sway_ticks == 0) {
+    if (sw_count_down(&e->sway_ticks)) {
         e->sway_total = 0;
         e->sway_amp = 0;
         e->sway_dir = 0;
     }
-    if (e->move_ticks > 0 && --e->move_ticks == 0) {
+    if (sw_count_down(&e->move_ticks)) {
         e->spider_angle = e->move_to_a;
         e->spider_radius = e->move_to_r;
         e->move_total = 0;
     }
-    if (e->wrap_ticks > 0 && --e->wrap_ticks == 0) {
+    if (sw_count_down(&e->wrap_ticks)) {
         e->wrap_total = 0;
     }
-    if (e->ending_ticks > 0 && --e->ending_ticks == 0) {
+    if (sw_count_down(&e->ending_ticks)) {
         e->ending_total = 0;
         e->move_ticks = 0;
         e->move_total = 0;
@@ -619,16 +628,12 @@ static const struct ambience_grid *sw_frame(void *self) {
     return &e->grid;
 }
 
-// The web's own events are refused once it has ended.
-static bool sw_trigger(void *self, str name) {
-    struct spider_web *e = self;
-    if (str_eq(name, STR("intro"))) {
-        sw_start_intro(e);
-    } else if (str_eq(name, STR("ending"))) {
-        sw_start_ending(e);
-    } else if (e->ended) {
+// The web's own events, refused once it has ended.
+static bool sw_web_event(struct spider_web *e, str name) {
+    if (e->ended) {
         return false;
-    } else if (str_eq(name, STR("glint"))) {
+    }
+    if (str_eq(name, STR("glint"))) {
         sw_start_glint(e, "triggered");
     } else if (str_eq(name, STR("reposition"))) {
         sw_start_reposition(e, "triggered");
@@ -637,6 +642,18 @@ static bool sw_trigger(void *self, str name) {
     } else if (str_eq(name, STR("web-sway"))) {
         sw_start_sway(e, "triggered");
     } else {
+        return false;
+    }
+    return true;
+}
+
+static bool sw_trigger(void *self, str name) {
+    struct spider_web *e = self;
+    if (str_eq(name, STR("intro"))) {
+        sw_start_intro(e);
+    } else if (str_eq(name, STR("ending"))) {
+        sw_start_ending(e);
+    } else if (!sw_web_event(e, name)) {
         return false;
     }
     sw_render(e);
