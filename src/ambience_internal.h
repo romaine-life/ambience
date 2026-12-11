@@ -267,8 +267,10 @@ struct ambience_effect_def {
 // The Go's math.Pi.
 constexpr double AMBIENCE_PI = 3.14159265358979323846;
 
-// Timer and value slots an effect may name (by its own enum).
-constexpr int AMBIENCE_PROC_SLOTS = 8;
+// Timer and value slots an effect may name (by its own enum). Distant storm names ten values; at
+// most 32, a bit each in has_value.
+constexpr int AMBIENCE_PROC_SLOTS = 16;
+static_assert(AMBIENCE_PROC_SLOTS <= 32);
 
 // A procedural effect's simulation: its grid, generator, log and tick, and named timers and values
 // (the Go's Timers and Values maps). A running timer counts down a tick each step; a value is
@@ -368,8 +370,21 @@ double ambience_phase_progress(int total, int left);
 // Each effect's definition, in its own file.
 extern const struct ambience_effect_def ambience_aurora;
 extern const struct ambience_effect_def ambience_autumn_leaves;
+extern const struct ambience_effect_def ambience_beach;
+extern const struct ambience_effect_def ambience_campfire;
+extern const struct ambience_effect_def ambience_distant_storm;
+extern const struct ambience_effect_def ambience_lighthouse;
 extern const struct ambience_effect_def ambience_meadow;
+extern const struct ambience_effect_def ambience_mysterious_man;
+extern const struct ambience_effect_def ambience_rowboat;
 extern const struct ambience_effect_def ambience_snow;
+extern const struct ambience_effect_def ambience_snow_globe;
+extern const struct ambience_effect_def ambience_starfield;
+extern const struct ambience_effect_def ambience_train;
+extern const struct ambience_effect_def ambience_underwater;
+extern const struct ambience_effect_def ambience_volcano;
+extern const struct ambience_effect_def ambience_wheat_field;
+extern const struct ambience_effect_def ambience_windmill;
 
 // Every effect, sorted by name (the Go's effects.All).
 extern const struct ambience_effect_def *const ambience_effects[];
