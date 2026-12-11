@@ -25,6 +25,7 @@ const struct ambience_effect_def *const ambience_effects[] = {
     &ambience_mysterious_man,
     &ambience_paper_lanterns,
     &ambience_pond,
+    &ambience_rain,
     &ambience_rain_on_window,
     &ambience_rowboat,
     &ambience_sand,
