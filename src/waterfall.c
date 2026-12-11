@@ -475,26 +475,6 @@ static void wf_step_mist_spawner(struct waterfall *f) {
 
 // ---- painting
 
-// The brighter of what is there and c, channel by channel (the Go's paintMax); black paints
-// nothing.
-static void wf_paint_max(struct waterfall *f, int row, int col, struct ambience_rgba c) {
-    if (row < 0 || row >= f->h || col < 0 || col >= f->w) {
-        return;
-    }
-    if (c.r == 0 && c.g == 0 && c.b == 0) {
-        return;
-    }
-    struct ambience_pixel *px = ambience_cell(&f->grid, col, row);
-    if (!px->filled) {
-        *px = (struct ambience_pixel){.filled = true, .c = c};
-        return;
-    }
-    px->c.r = c.r > px->c.r ? c.r : px->c.r;
-    px->c.g = c.g > px->c.g ? c.g : px->c.g;
-    px->c.b = c.b > px->c.b ? c.b : px->c.b;
-    px->c.a = 255;
-}
-
 static struct ambience_rgba wf_scale(struct ambience_rgba c, double k) {
     c.r = (uint8_t)((double)c.r * k);
     c.g = (uint8_t)((double)c.g * k);
@@ -529,7 +509,7 @@ static void wf_paint_pool(struct waterfall *f) {
                 0.72 + 0.28 * musl_sin((double)x * 0.13 + (double)y * 0.27 + (double)f->tick * 0.07 * s->speed);
             double light = ambience_clamp01(s->light_min * 0.22 +
                                             (s->light_max - s->light_min) * 0.28 * edge * row_depth * shimmer);
-            wf_paint_max(f, y, x, ambience_hsl_to_rgb(musl_fmod(s->hue - 8 + 360, 360), ambience_clamp01(s->sat * 0.9), light));
+            ambience_paint_max(&f->grid, y, x, ambience_hsl_to_rgb(musl_fmod(s->hue - 8 + 360, 360), ambience_clamp01(s->sat * 0.9), light));
         }
     }
 }
@@ -567,7 +547,7 @@ static void wf_paint_sheet(struct waterfall *f) {
             }
             double hue = musl_fmod(s->hue + musl_sin(progress * 3 + (double)x * 0.1) * s->hue_spread + 360, 360);
             double light = ambience_clamp01(s->light_min + (s->light_max - s->light_min) * (0.3 + 0.7 * intensity));
-            wf_paint_max(f, y, x, ambience_hsl_to_rgb(hue, s->sat, light));
+            ambience_paint_max(&f->grid, y, x, ambience_hsl_to_rgb(hue, s->sat, light));
         }
     }
 }
@@ -586,10 +566,10 @@ static void wf_paint_impact(struct waterfall *f) {
         double foam = ambience_clamp01((1 - dist * dist) * (0.65 + 0.2 * fmax(0.5, level)));
         double light = ambience_clamp01(s->light_min + (s->light_max - s->light_min) * (0.55 + 0.45 * foam));
         struct ambience_rgba c = ambience_hsl_to_rgb(musl_fmod(s->hue - 16 + 360, 360), ambience_clamp01(s->sat * 0.25), light);
-        wf_paint_max(f, surface, x, c);
-        wf_paint_max(f, surface - 1, x, c);
+        ambience_paint_max(&f->grid, surface, x, c);
+        ambience_paint_max(&f->grid, surface - 1, x, c);
         if (surface + 1 < f->h && dx % 2 == 0) {
-            wf_paint_max(f, surface + 1, x, wf_scale(c, 0.8));
+            ambience_paint_max(&f->grid, surface + 1, x, wf_scale(c, 0.8));
         }
     }
 }
@@ -617,9 +597,9 @@ static void wf_paint_ripples(struct waterfall *f) {
                 ambience_clamp01(s->light_min * 0.85 + (s->light_max - s->light_min) * (0.25 + 0.55 * bright));
             struct ambience_rgba c =
                 ambience_hsl_to_rgb(musl_fmod(s->hue - 10 + 360, 360), ambience_clamp01(s->sat * 0.7), light);
-            wf_paint_max(f, surface, x, c);
+            ambience_paint_max(&f->grid, surface, x, c);
             if (surface + 1 < f->h && bright > 0.45) {
-                wf_paint_max(f, surface + 1, x, wf_scale(c, 0.75));
+                ambience_paint_max(&f->grid, surface + 1, x, wf_scale(c, 0.75));
             }
         }
     }
@@ -636,9 +616,9 @@ static void wf_paint_mists(struct waterfall *f) {
         int row = (int)round(m->row);
         int col = (int)round(m->col);
         struct ambience_rgba c = wf_scale(m->color, 0.25 + 0.75 * fade);
-        wf_paint_max(f, row, col, c);
+        ambience_paint_max(&f->grid, row, col, c);
         if (fade > 0.7) {
-            wf_paint_max(f, row, m->v_col >= 0 ? col + 1 : col - 1, wf_scale(c, 0.65));
+            ambience_paint_max(&f->grid, row, m->v_col >= 0 ? col + 1 : col - 1, wf_scale(c, 0.65));
         }
     }
 }

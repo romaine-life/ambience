@@ -335,6 +335,9 @@ struct ambience_log *ambience_proc_log_self(void *self);
 int ambience_proc_int(double v);
 // An ending's length: its fade and its linger (at least 0), at least 1.
 int ambience_proc_ending_total(double dur, double linger);
+// Paints c at (col, row) of g by each channel's brighter (the Go's paintMax): nothing off the grid
+// or for black, c itself on an empty cell.
+void ambience_paint_max(struct ambience_grid *g, int row, int col, struct ambience_rgba c);
 // Whether a settings field is unset, for a settle to give it its default: 0, but not -0.0, which
 // a settle puts where a set field comes to 0 (it paints as 0, and settling again keeps it).
 bool ambience_unset(double v);

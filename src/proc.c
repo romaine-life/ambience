@@ -149,6 +149,24 @@ double ambience_canvas_hash(const struct ambience_canvas *c, int i) {
     return x - floor(x);
 }
 
+void ambience_paint_max(struct ambience_grid *g, int row, int col, struct ambience_rgba c) {
+    if (row < 0 || row >= g->h || col < 0 || col >= g->w) {
+        return;
+    }
+    if (c.r == 0 && c.g == 0 && c.b == 0) {
+        return;
+    }
+    struct ambience_pixel *px = ambience_cell(g, col, row);
+    if (!px->filled) {
+        *px = (struct ambience_pixel){.filled = true, .c = c};
+        return;
+    }
+    px->c.r = c.r > px->c.r ? c.r : px->c.r;
+    px->c.g = c.g > px->c.g ? c.g : px->c.g;
+    px->c.b = c.b > px->c.b ? c.b : px->c.b;
+    px->c.a = 255;
+}
+
 bool ambience_unset(double v) {
     return v == 0 && !signbit(v);
 }
