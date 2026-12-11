@@ -373,6 +373,7 @@ extern const struct ambience_effect_def ambience_autumn_leaves;
 extern const struct ambience_effect_def ambience_beach;
 extern const struct ambience_effect_def ambience_campfire;
 extern const struct ambience_effect_def ambience_distant_storm;
+extern const struct ambience_effect_def ambience_lighthouse;
 extern const struct ambience_effect_def ambience_meadow;
 extern const struct ambience_effect_def ambience_snow;
 
