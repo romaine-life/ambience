@@ -398,6 +398,7 @@ extern const struct ambience_effect_def ambience_burning_trees;
 extern const struct ambience_effect_def ambience_campfire;
 extern const struct ambience_effect_def ambience_cave_crystals;
 extern const struct ambience_effect_def ambience_constellations;
+extern const struct ambience_effect_def ambience_cottage_chimney;
 extern const struct ambience_effect_def ambience_crystal_ball;
 extern const struct ambience_effect_def ambience_distant_storm;
 extern const struct ambience_effect_def ambience_dust;

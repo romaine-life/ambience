@@ -12,6 +12,7 @@ const struct ambience_effect_def *const ambience_effects[] = {
     &ambience_campfire,
     &ambience_cave_crystals,
     &ambience_constellations,
+    &ambience_cottage_chimney,
     &ambience_crystal_ball,
     &ambience_distant_storm,
     &ambience_dust,
