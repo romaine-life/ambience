@@ -220,6 +220,7 @@ struct ambience_effect_def {
     size_t settings_size;
     size_t size; // of the effect's own state, allocated zeroed and handed to each call as self
     // Puts a settings struct in range (the Go's withDefaults); nullptr when it needs nothing.
+    // Settled settings settle to themselves: a restore and a client's config settle them again.
     void (*settle)(void *settings);
 
     // A simulation of w x h cells (each at least 1), seeded, with settings already settled.
@@ -334,6 +335,14 @@ struct ambience_log *ambience_proc_log_self(void *self);
 int ambience_proc_int(double v);
 // An ending's length: its fade and its linger (at least 0), at least 1.
 int ambience_proc_ending_total(double dur, double linger);
+// Paints c at (col, row) of g by each channel's brighter (the Go's paintMax): nothing off the grid
+// or for black, c itself on an empty cell.
+void ambience_paint_max(struct ambience_grid *g, int row, int col, struct ambience_rgba c);
+// Whether a settings field is unset, for a settle to give it its default: 0, but not -0.0, which
+// a settle puts where a set field comes to 0 (it paints as 0, and settling again keeps it).
+bool ambience_unset(double v);
+// v, with 0 as -0.0: a set field brought to 0, kept from being taken for unset.
+double ambience_kept_zero(double v);
 // The default of the knob at offset in a table, for a settle's fallbacks.
 double ambience_knob_default(const struct ambience_knob *knobs, size_t count, size_t offset);
 // base jittered by up to spread either way, at least 1 (the Go's jitterInt).
@@ -393,6 +402,7 @@ double ambience_phase_progress(int total, int left);
 extern const struct ambience_effect_def ambience_aurora;
 extern const struct ambience_effect_def ambience_autumn_leaves;
 extern const struct ambience_effect_def ambience_beach;
+extern const struct ambience_effect_def ambience_birds_on_a_wire;
 extern const struct ambience_effect_def ambience_bog;
 extern const struct ambience_effect_def ambience_burning_trees;
 extern const struct ambience_effect_def ambience_campfire;
@@ -403,13 +413,16 @@ extern const struct ambience_effect_def ambience_crystal_ball;
 extern const struct ambience_effect_def ambience_distant_storm;
 extern const struct ambience_effect_def ambience_dust;
 extern const struct ambience_effect_def ambience_fireflies;
+extern const struct ambience_effect_def ambience_lava_lamp;
 extern const struct ambience_effect_def ambience_lighthouse;
 extern const struct ambience_effect_def ambience_magic_portal;
 extern const struct ambience_effect_def ambience_meadow;
 extern const struct ambience_effect_def ambience_mysterious_man;
 extern const struct ambience_effect_def ambience_paper_lanterns;
 extern const struct ambience_effect_def ambience_pond;
+extern const struct ambience_effect_def ambience_rain_on_window;
 extern const struct ambience_effect_def ambience_rowboat;
+extern const struct ambience_effect_def ambience_sand;
 extern const struct ambience_effect_def ambience_slimes;
 extern const struct ambience_effect_def ambience_snow;
 extern const struct ambience_effect_def ambience_snow_globe;
@@ -419,6 +432,7 @@ extern const struct ambience_effect_def ambience_tetris;
 extern const struct ambience_effect_def ambience_train;
 extern const struct ambience_effect_def ambience_underwater;
 extern const struct ambience_effect_def ambience_volcano;
+extern const struct ambience_effect_def ambience_water_pipe;
 extern const struct ambience_effect_def ambience_waterfall;
 extern const struct ambience_effect_def ambience_wheat_field;
 extern const struct ambience_effect_def ambience_windmill;

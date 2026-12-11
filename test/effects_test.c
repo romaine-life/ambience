@@ -123,3 +123,48 @@ TEST(settings_round_trip_on_the_wire) {
         ambience_effect_drop(e);
     }
 }
+
+// Settled settings settle to themselves: a restore settles the settings it carries again, so a
+// value that settles to one that settles to another would come back changed. Each field is tried
+// at values about its edges, from the defaults (from zeros for an effect whose Go config is a
+// struct).
+TEST(settled_settings_settle_to_themselves) {
+    static const double probes[] = {-1e6, -720, -360, -2, -1, -0.5, 0, 0.25, 0.5, 1, 2, 3, 100, 359, 360, 720, 1e6};
+    alignas(max_align_t) unsigned char s[1024];
+    int unsettled = 0;
+    struct buf once;
+    struct buf twice;
+    buf_init(&once, alloc_heap());
+    buf_init(&twice, alloc_heap());
+    for (size_t i = 0; i < ambience_effects_len; i++) {
+        const struct ambience_effect_def *def = ambience_effects[i];
+        CHECK(def->settings_size <= sizeof s);
+        if (def->settle == nullptr) {
+            continue;
+        }
+        for (size_t k = 0; k < def->knob_count; k++) {
+            for (size_t p = 0; p < sizeof probes / sizeof probes[0]; p++) {
+                if (def->bare_zero) {
+                    memset(s, 0, def->settings_size);
+                } else {
+                    ambience_settings_defaults(def->knobs, def->knob_count, s);
+                }
+                CHECK(ambience_settings_set(def->knobs, def->knob_count, s, def->knobs[k].key, probes[p]));
+                def->settle(s);
+                once.len = 0;
+                ambience_settings_put(def->knobs, def->knob_count, s, &once);
+                def->settle(s);
+                twice.len = 0;
+                ambience_settings_put(def->knobs, def->knob_count, s, &twice);
+                if (once.len != twice.len || memcmp(once.ptr, twice.ptr, once.len) != 0) {
+                    fprintf(stderr, "%.*s: %.*s = %g settles again to something else\n", (int)def->name.len,
+                            def->name.ptr, (int)def->knobs[k].key.len, def->knobs[k].key.ptr, probes[p]);
+                    unsettled++;
+                }
+            }
+        }
+    }
+    buf_drop(&once);
+    buf_drop(&twice);
+    EXPECT_EQ(unsettled, 0);
+}

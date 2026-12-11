@@ -531,25 +531,6 @@ static void dust_step(void *self) {
     }
 }
 
-// Lightens a cell to at least col, channel by channel; black paints nothing.
-static void dust_paint_max(struct dust *d, int row, int col, struct ambience_rgba c) {
-    if (row < 0 || row >= d->h || col < 0 || col >= d->w) {
-        return;
-    }
-    if (c.r == 0 && c.g == 0 && c.b == 0) {
-        return;
-    }
-    struct ambience_pixel *px = ambience_cell(&d->grid, col, row);
-    if (!px->filled) {
-        *px = (struct ambience_pixel){.filled = true, .c = c};
-        return;
-    }
-    px->c.r = c.r > px->c.r ? c.r : px->c.r;
-    px->c.g = c.g > px->c.g ? c.g : px->c.g;
-    px->c.b = c.b > px->c.b ? c.b : px->c.b;
-    px->c.a = 255;
-}
-
 // The faint band the motes ride in, rippling, and swept brighter in the gust's rows.
 static void dust_paint_haze(struct dust *d) {
     const struct dust_settings *s = &d->settings;
@@ -580,7 +561,7 @@ static void dust_paint_haze(struct dust *d) {
             }
             double hue = musl_fmod(s->hue - 6 + musl_sin((double)x * 0.03) * s->hue_spread * 0.2 + 360, 360);
             double light = ambience_clamp01(s->lightness_min * (0.18 + 0.6 * strength));
-            dust_paint_max(d, y, x, ambience_hsl_to_rgb(hue, sat, light));
+            ambience_paint_max(&d->grid, y, x, ambience_hsl_to_rgb(hue, sat, light));
         }
     }
 }
@@ -612,7 +593,7 @@ static void dust_paint_motes(struct dust *d) {
             c.r = dust_scale(c.r, bright);
             c.g = dust_scale(c.g, bright);
             c.b = dust_scale(c.b, bright);
-            dust_paint_max(d, (int)round(row), (int)round(col), c);
+            ambience_paint_max(&d->grid, (int)round(row), (int)round(col), c);
         }
     }
 }

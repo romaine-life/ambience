@@ -170,22 +170,23 @@ struct constellations {
 
 static void constellations_settle(void *settings) {
     struct constellations_settings *s = settings;
-    if (s->twinkle == 0) {
+    if (ambience_unset(s->twinkle)) {
         s->twinkle = 0.55;
     }
     if (s->star_rate == 0) {
         s->star_rate = 0.55;
     }
-    if (s->draw_chance == 0) {
+    if (ambience_unset(s->draw_chance)) {
         s->draw_chance = 0.00055;
     }
-    if (s->figure_shimmer == 0) {
+    if (ambience_unset(s->figure_shimmer)) {
         s->figure_shimmer = 0.6;
     }
-    s->twinkle = fmax(0, fmin(1.5, s->twinkle));
+    // A negative one comes to 0, which the Go then takes for unset when it settles again.
+    s->twinkle = ambience_kept_zero(fmax(0, fmin(1.5, s->twinkle)));
     s->star_rate = fmax(0.05, fmin(1.2, s->star_rate));
-    s->draw_chance = fmax(0, fmin(0.003, s->draw_chance));
-    s->figure_shimmer = fmax(0, fmin(1.5, s->figure_shimmer));
+    s->draw_chance = ambience_kept_zero(fmax(0, fmin(0.003, s->draw_chance)));
+    s->figure_shimmer = ambience_kept_zero(fmax(0, fmin(1.5, s->figure_shimmer)));
     s->figure_set = ambience_imax(0, ambience_imin(constellations_set_count - 1, s->figure_set));
 }
 
