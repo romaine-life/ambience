@@ -2,6 +2,7 @@
 // forming in it, with glow pulses, swirls and clearings, an intro that gathers the mist and an
 // ending that clears it and leaves the orb dark until the next intro (the Go's
 // sim/crystal_ball.go).
+#include <stdlib.h>
 #include <string.h>
 
 #include "ambience_internal.h"
