@@ -37,6 +37,7 @@ const struct ambience_effect_def *const ambience_effects[] = {
     &ambience_train,
     &ambience_underwater,
     &ambience_volcano,
+    &ambience_water_pipe,
     &ambience_waterfall,
     &ambience_wheat_field,
     &ambience_windmill,

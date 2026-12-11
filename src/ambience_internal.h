@@ -432,6 +432,7 @@ extern const struct ambience_effect_def ambience_tetris;
 extern const struct ambience_effect_def ambience_train;
 extern const struct ambience_effect_def ambience_underwater;
 extern const struct ambience_effect_def ambience_volcano;
+extern const struct ambience_effect_def ambience_water_pipe;
 extern const struct ambience_effect_def ambience_waterfall;
 extern const struct ambience_effect_def ambience_wheat_field;
 extern const struct ambience_effect_def ambience_windmill;
