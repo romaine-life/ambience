@@ -1,6 +1,6 @@
 // The list of effects (the Go's effects_test.go): sorted by name, each name once, each effect
 // built, stepped, resized and painted at its new size; and the names the window reads.
-#include <ammon_test.h>
+#include <test_harness.h>
 
 #include <string.h>
 

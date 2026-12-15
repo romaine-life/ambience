@@ -18,7 +18,7 @@ simulation until it is ported after birth. This repository's Go is in its histor
 
 ## Using it
 
-A world component builds it in through Ammon, beside ix/base and ix/platform:
+A world component builds it in through anvil/builder, beside ix/base and ix/platform:
 
 ```c
 #include "ambience.h"
@@ -49,7 +49,7 @@ What a later port relies on:
 
 - **Its prefix is `ambience_`** (`AMBIENCE_` for macros), in the `prefix` file the house checker
   reads. Each effect's own names have a short prefix of their own (`rn_` for rain, `wp_` for the
-  water pipe), since Ammon builds the sources as one unit.
+  water pipe), since the builder builds the sources as one unit.
 - **The painter keeps the Go's rhythm.** It runs 60 simulation ticks a second and paints 12
   frames a second, and catches up at most a second after a stall. No pixel is brighter than a
   fifth of white's luminance. The art's height is calibrated to the meadow's. An effect shown
@@ -87,7 +87,7 @@ and events, each hashed from the frame the Go painted for it. So the C matches t
 bit, as the Go stood at `v0.1.197`.
 
 ```sh
-ammon . --name ix/ambience --with ix/base=<checkout> --with ix/platform=<checkout>     --with ix/logline=<checkout> --outside <ix/ix checkout>/release/outside.pin
+bootstrap test ix/ambience=<this checkout>   # in an ix/ix checkout (ix.md §8.1)
 ```
 
 CI runs them on Windows and Linux, under the address and undefined-behaviour sanitizers.

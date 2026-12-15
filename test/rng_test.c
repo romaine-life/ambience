@@ -1,6 +1,6 @@
 // The seeded generator is the Go's rngutil (splitmix64) bit for bit: the values here are what the
 // Go printed for the same calls, so a seed replays the same world on either.
-#include <ammon_test.h>
+#include <test_harness.h>
 
 #include "../src/ambience_internal.h"
 

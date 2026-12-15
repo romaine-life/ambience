@@ -1,7 +1,7 @@
 // The procedural effects' shared parts (the Go's sim/modsmall_test.go, and the helpers of
 // sim/procedural_renderers.go): mod_small bit for bit as fmod, the colour helpers, the phase
 // clock, and named timers and values on the wire.
-#include <ammon_test.h>
+#include <test_harness.h>
 
 #include <string.h>
 

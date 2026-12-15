@@ -1,7 +1,7 @@
 // The painter (the Go's ambience-paint painter_test.go): every effect under the luminance cap, the
 // cap itself, the grid that covers the window, and showing, switching, holding and resizing; then
 // the painter on its own thread, its frames taken newest-wins.
-#include <ammon_test.h>
+#include <test_harness.h>
 
 #include <string.h>
 

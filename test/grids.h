@@ -4,7 +4,7 @@
 #ifndef AMBIENCE_TEST_GRIDS_H
 #define AMBIENCE_TEST_GRIDS_H
 
-#include <ammon_test.h>
+#include <test_harness.h>
 
 #include <string.h>
 

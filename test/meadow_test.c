@@ -1,7 +1,7 @@
 // The meadow (the Go's sim/meadow_test.go): its settings, its scale, frames that are a pure
 // function of the tick, painted under the luminance cap, and a snapshot that restores the same
 // scene. Its frames hash to what the Go painted, so the port paints the same pixels.
-#include <ammon_test.h>
+#include <test_harness.h>
 
 #include <string.h>
 
