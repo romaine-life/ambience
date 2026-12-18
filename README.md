@@ -18,7 +18,7 @@ simulation until it is ported after birth. This repository's Go is in its histor
 
 ## Using it
 
-A world component builds it in through anvil/builder, beside ix/base and ix/platform:
+A world component builds it in through ix/builder, beside ix/base and ix/platform:
 
 ```c
 #include "ambience.h"
