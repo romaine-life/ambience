@@ -5,7 +5,8 @@
 #include <string.h>
 
 #include "ambience_internal.h"
-#include "platform.h"
+#include "platform/core.h"
+#include "platform/thread.h"
 
 enum painter_command_kind : uint8_t {
     painter_command_size,
