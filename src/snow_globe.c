@@ -119,8 +119,7 @@ static void globe_schedule_next_shake(struct globe *g) {
     g->p.timers[globe_next_shake] = ambience_jitter_int(&g->p.rng, base, 0.33);
 }
 
-// The values that go with a timer go when it has run out (the Go's pruneTimersLocked; a timer run
-// out is already absent, as 0).
+// The values that go with a timer go when it has run out.
 static void globe_prune(struct globe *g) {
     struct ambience_proc *p = &g->p;
     if (p->timers[globe_intro] <= 0) {
